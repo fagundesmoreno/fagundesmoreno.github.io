@@ -54,7 +54,7 @@ a.info-btn{display:block;box-sizing:border-box;text-align:center;text-decoration
 .m-nome span{background:linear-gradient(transparent 52%, var(--marcaNome) 52%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.m-txt{text-decoration:underline;text-decoration-color:var(--marcaLinks);text-decoration-thickness:.55em;text-underline-offset:-.3em;text-decoration-skip-ink:none;transition:text-decoration-color .25s ease}.lista .m-row:hover .m-txt,.lista .m-row:focus-visible .m-txt{text-decoration-color:var(--marcaLinksHover)}.lista .m-row:focus-visible{outline:none}
 .i-ic{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;box-sizing:border-box;border:1.4px solid currentColor;border-radius:50%;font:italic 600 11px/1 Mulish,sans-serif;letter-spacing:0;vertical-align:-2px}
 .mp-ic{font-size:17px;margin-right:9px;color:var(--bordaFoto);vertical-align:0.02em;transition:color .3s ease}
-.prev{position:fixed;left:0;top:0;width:320px;height:200px;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(-9999px,0,0);transition:opacity .15s ease;z-index:50;border:1px solid var(--bordaFoto);box-shadow:0 14px 36px rgba(20,60,40,.18);background:#fff}.prev.on{opacity:1}.prev img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}@media (max-width:760px),(hover:none){.prev{display:none}}
+.prev{position:fixed !important;left:0 !important;top:0 !important;right:auto !important;bottom:auto !important;margin:0 !important;width:320px;height:200px;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(-9999px,0,0);transition:opacity .15s ease;z-index:50;border:1px solid var(--bordaFoto);box-shadow:0 14px 36px rgba(20,60,40,.18);background:#fff}.prev.on{opacity:1}.prev img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}@media (max-width:760px),(hover:none){.prev{display:none}}
 .proj-txt{cursor:default}.m-sem .m-txt{text-decoration:none;background:none}.m-row.m-sem:hover .m-txt{color:inherit}
 .lista .m-sub{position:relative;padding:1.15rem 1.3rem .5rem 3.3rem;font-size:15px;font-weight:400;font-style:italic;letter-spacing:.04em;text-transform:none}.lista .m-sub::before{content:"";position:absolute;left:28px;top:0;height:calc(1.15rem + .7em);width:13px;border-left:1.5px solid var(--corSetas);border-bottom:1.5px solid var(--corSetas);border-bottom-left-radius:10px}.lista .m-cat+.m-sub::before{top:-.6rem;height:calc(1.75rem + .7em)}.lista .m-sub::after{content:"";position:absolute;left:37px;top:calc(1.15rem + .7em - 3.6px);width:6px;height:6px;border-top:1.5px solid var(--corSetas);border-right:1.5px solid var(--corSetas);transform:rotate(45deg)}.lista .m-sub.m-tr{background:linear-gradient(var(--corSetas),var(--corSetas)) 28px 0/1.5px 100% no-repeat}.lista .m-ul.m-tr{position:relative}.lista .m-ul.m-tr::before{content:"";position:absolute;left:28px;top:0;bottom:-1px;border-left:1.5px solid var(--corSetas)}.lista .m-cat+.m-ul.m-tr::before{top:-.6rem}.lista .m-row{padding-left:3.3rem}
 .lista .m-ul{border-bottom:0}.lista .m-ul li{margin-left:44px}.lista .m-ul li:last-child{border-bottom:1px solid color-mix(in srgb, var(--texto) 12%, transparent)}.lista .m-row{padding-left:calc(3.3rem - 44px)}
@@ -132,10 +132,11 @@ a.info-btn{display:block;box-sizing:border-box;text-align:center;text-decoration
       var box=document.getElementById('prev'); if(!box) return;
       var img=box.querySelector('img'), links=document.querySelectorAll('a[data-prev]');
       function pos(e){
-        var w=box.offsetWidth, h=box.offsetHeight, x=e.clientX+22, y=e.clientY+22;
+        var z=parseFloat(getComputedStyle(box.parentElement).zoom)||1;
+        var w=box.offsetWidth*z, h=box.offsetHeight*z, x=e.clientX+22, y=e.clientY+22;
         if(x+w>innerWidth-8) x=e.clientX-w-22;
         if(y+h>innerHeight-8) y=e.clientY-h-22;
-        box.style.transform='translate3d('+x+'px,'+y+'px,0)';
+        box.style.transform='translate3d('+(x/z)+'px,'+(y/z)+'px,0)';
       }
       for(var i=0;i<links.length;i++)(function(a){
         if(a.__prev) return; a.__prev=1;
