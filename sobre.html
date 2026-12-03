@@ -21,9 +21,10 @@ a:hover,a:focus-visible{color:#E2904F;text-decoration-color:rgba(226,144,79,.75)
 .tema{border:1px solid rgba(241,234,223,.3);color:#F1EADF}.tema:hover,.tema:focus-visible{color:#E2904F;border-color:#E2904F}
 .tema:hover{text-decoration:none}
 .voltar{position:static;display:inline-flex;margin-top:1.8rem;right:auto;left:24px;width:auto;padding:0 16px 0 12px;gap:8px;border-radius:22px;font:600 14px/1 Mulish,sans-serif;letter-spacing:.04em}
-.conteudo{flex:1 1 320px;min-width:0;height:30rem;overflow:auto;box-sizing:border-box}
-.retrato{flex:1 1 320px;min-width:0;height:30rem;margin:0}
-@media (max-width:700px){.retrato{height:22rem}.conteudo{height:auto}main{margin-top:56px}}
+.conteudo{flex:1 1 320px;min-width:0;min-height:30rem;box-sizing:border-box}
+.retrato{flex:1 1 320px;min-width:0;min-height:30rem;margin:0}
+@media (max-width:700px){.retrato{height:22rem;min-height:0}.conteudo{height:auto}main{margin-top:56px}}
+.traj{padding:1.6rem 2rem 2rem;border-top:1px solid rgba(241,234,223,.14);font-size:15px;line-height:1.5}.traj-tit{margin:0 0 .9rem;font-weight:400;font-style:italic;font-size:17px;letter-spacing:.04em;color:#9A93A8}.traj-ol{list-style:none;margin:0;padding:0}.traj-ol li{display:flex;flex-direction:column;align-items:flex-start}.traj-item{font-weight:500}.traj-ano{font-family:"Space Mono",monospace;font-size:13px;font-weight:400;color:#E2904F}.traj-seta{display:block;margin:4px 0 4px 14px;fill:none;stroke:rgba(241,234,223,.44);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -39,9 +40,13 @@ a:hover,a:focus-visible{color:#E2904F;text-decoration-color:rgba(226,144,79,.75)
 <figure class="retrato"><img src="andre-parque.jpg" alt="André Fagundes Moreno num parque, de casaco branco" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%"></figure>
 <div class="conteudo">
 <div>
-<ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(241,234,223,.14)"><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)">Administração · UFRGS · 3º semestre</li><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)">Iniciação científica (PIBIC)</li><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)">Porto Alegre, RS</li></ul>
+<ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(241,234,223,.14)"><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)">Administração · UFRGS · 3º semestre</li><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)">Iniciação científica (PIBIC)</li><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)">Porto Alegre, RS</li><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)"><a href="mailto:fagundesmoreno@icloud.com">fagundesmoreno@icloud.com</a></li></ul>
 <div style="padding: 2rem; font-size: 15px; line-height: 1.7">
 <p style="margin: 0">Estudo Administração na UFRGS. Na iniciação científica, trabalho com cadeias de Markov, Open Quantum Random Walks e outros processos estocásticos, aplicados a problemas de administração e economia.</p>
+</div>
+<div class="traj">
+<h3 class="traj-tit">Trajetória</h3>
+<ol class="traj-ol"><li><span class="traj-item">EJA <span class="traj-ano">(2024/1)</span></span></li><li><svg class="traj-seta" aria-hidden="true" width="16" height="30" viewBox="0 0 16 30"><path d="M8,2 L8,26 M3,20.5 L8,26.5 L13,20.5"></path></svg><span class="traj-item">Administração UFRGS <span class="traj-ano">(2025/2)</span></span></li><li><svg class="traj-seta" aria-hidden="true" width="16" height="30" viewBox="0 0 16 30"><path d="M8,2 L8,26 M3,20.5 L8,26.5 L13,20.5"></path></svg><span class="traj-item">IC: Processos Estocásticos <span class="traj-ano">(2026/1)</span></span></li><li><svg class="traj-seta" aria-hidden="true" width="16" height="30" viewBox="0 0 16 30"><path d="M8,2 L8,26 M3,20.5 L8,26.5 L13,20.5"></path></svg><span class="traj-item">Matemática Profissional UFRGS <span class="traj-ano">(2027/1)</span></span></li></ol>
 <a class="tema voltar" href="index.html" aria-label="Voltar para a capa" title="Voltar para a capa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg><span>voltar</span></a>
 </div>
 </div>
