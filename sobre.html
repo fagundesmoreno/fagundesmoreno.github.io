@@ -2,90 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>try{if(localStorage.getItem('tema')==='dia')location.replace('sobre-diurna.html')}catch(e){}</script>
 <title>Sobre — André Fagundes Moreno</title>
-<meta name="description" content="André Fagundes Moreno: Administração na UFRGS e iniciação científica (PIBIC) com cadeias de Markov e Open Quantum Random Walks.">
-<link rel="canonical" href="https://fagundesmoreno.github.io/sobre.html">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
-<!-- layout baseado em 'chaise longue' by skye southcodes.tumblr.com -->
-<style>
-body{margin:0;min-height:100vh;background:radial-gradient(130% 85% at 50% 115%, rgba(226,144,79,.42) 0%, rgba(226,144,79,.14) 40%, transparent 68%), radial-gradient(90% 55% at 50% -12%, rgba(130,100,190,.24) 0%, transparent 62%), linear-gradient(180deg, #16141F 0%, #2A1C2C 100%) fixed;color:#F1EADF}
-a{color:#F1EADF;text-decoration:underline;text-decoration-color:rgba(241,234,223,.3);text-decoration-thickness:1px;text-underline-offset:5px;transition:color .3s ease,text-decoration-color .3s ease}
-a:hover,a:focus-visible{color:#E2904F;text-decoration-color:rgba(226,144,79,.75);outline:none}
-.nome-link,.nome-link:hover{text-decoration:none;color:inherit}
-.tema{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:color .3s ease,border-color .3s ease,background-color .3s ease}
-.tema{border:1px solid rgba(241,234,223,.3);color:#F1EADF}.tema:hover,.tema:focus-visible{color:#E2904F;border-color:#E2904F}
-.tema:hover{text-decoration:none}
-.voltar{position:static;display:inline-flex;margin-top:1.8rem;right:auto;left:24px;width:auto;padding:0 16px 0 12px;gap:8px;border-radius:22px;font:600 14px/1 Mulish,sans-serif;letter-spacing:.04em}
-.conteudo{flex:1 1 320px;min-width:0;min-height:30rem;box-sizing:border-box}
-.retrato{flex:0 0 15rem;height:20rem;min-width:0;margin:2rem 0 2rem 2rem;align-self:flex-start;border-radius:6px;overflow:hidden}
-@media (max-width:700px){.retrato{flex:1 1 100%;height:18rem;margin:0;border-radius:0}.conteudo{height:auto}main{margin-top:56px}}
-.traj{padding:1.6rem 2rem 2rem;border-top:1px solid rgba(241,234,223,.14);font-size:15px;line-height:1.5}.traj-tit{margin:0 0 .9rem;font-weight:400;font-style:italic;font-size:17px;letter-spacing:.04em;color:#9A93A8}.traj-ol{list-style:none;margin:0;padding:0}.traj-ol li{display:flex;flex-direction:column;align-items:flex-start}.traj-item{font-weight:500}.traj-ano{font-family:"Space Mono",monospace;font-size:13px;font-weight:400;color:#E2904F}.traj-seta{display:block;margin:4px 0 4px 14px;fill:none;stroke:rgba(241,234,223,.44);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.conteudo ul li{display:flex;align-items:baseline}.s-ic{flex:none;margin-right:10px;font-size:14px;color:#E2904F}
-.traj{border-top:0;border-bottom:1px solid rgba(241,234,223,.14);padding:1.6rem 2rem 1.4rem}.volta-box{padding:0 2rem 2rem}.volta-box .voltar{margin-top:0}.lt{position:relative;height:304px;font-size:15px;line-height:1.35}.lt-eixo{position:absolute;left:0;right:0;top:116.5px;height:4.5px;border-radius:3px;background:#E2904F}.lt-barra{position:absolute;height:1.5px;background:rgba(241,234,223,.44)}.lt-pt{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;box-sizing:border-box;transform:translate(-50%,-50%)}.lt-pt.cheio{background:#E2904F}.lt-pt.vazio{background:#211B29;border:1.5px solid #E2904F}.lt-seta{position:absolute;left:100%;top:50%;width:9px;height:9px;box-sizing:border-box;border-top:1.5px solid rgba(241,234,223,.44);border-right:1.5px solid rgba(241,234,223,.44);transform:translate(-85%,-50%) rotate(45deg)}.lt-txt{position:absolute;font-weight:500}.lt-ano{position:absolute}@media (max-width:700px){.lt{display:none}}
-.ltv{position:relative;height:758px;font-size:14px;line-height:1.3;margin:.4rem -1rem 0}.ltv-eixo{position:absolute;top:0;bottom:0;left:calc(56% - 2.25px);width:4.5px;border-radius:3px;background:#E2904F}.ltv-barra{position:absolute;width:1.5px;margin-left:-.75px;background:rgba(241,234,223,.44)}.ltv-seta{position:absolute;left:50%;top:100%;width:9px;height:9px;box-sizing:border-box;border-top:1.5px solid rgba(241,234,223,.44);border-right:1.5px solid rgba(241,234,223,.44);transform:translate(-50%,-85%) rotate(135deg)}.ltv-txt{position:absolute;font-weight:500;font-size:12px;line-height:1.35;max-width:calc(56% - 52px)}.ltv-d{max-width:calc(44% - 40px)}.ltv-ano{display:block;margin-top:3px;font-size:11px;font-weight:400}@media (min-width:701px){.ltv{display:none}}
-</style>
+<link rel="canonical" href="https://fagundesmoreno.github.io/">
+<meta http-equiv="refresh" content="0; url=index.html#sobre">
+<script>var p='index.html';try{var t=localStorage.getItem('tema');if(t==='dia')p='diurna.html';if(t==='noite')p='index.html'}catch(e){}location.replace(p+'#sobre')</script>
 </head>
-<body>
-<div style="min-height: 100vh; box-sizing: border-box; padding: 48px 20px; display: flex; align-items: center; justify-content: center; font-family: Mulish, system-ui, sans-serif; letter-spacing: .04em; color: #F1EADF">
-<a class="tema" onclick="try{localStorage.setItem('tema','dia')}catch(e){}" href="sobre-diurna.html" aria-label="Mudar para o tema diurno" title="Mudar para o tema diurno"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></a>
-
-<div style="position: fixed; bottom: 2rem; right: 2rem; z-index: 30; font-size: 11px; letter-spacing: .03rem"><a href="https://southcodes.tumblr.com" title="coded by southcodes" target="_blank" rel="noopener">SC</a></div>
-<main style="max-width: 50rem; width: 100%">
-<header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 1.7rem 2rem; border-top: 1px solid rgba(241,234,223,.14); border-bottom: 1px solid rgba(241,234,223,.14)">
-<h2 style="margin: 0; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 18px; letter-spacing: .04em; color: #E2904F"><a class="nome-link" href="index.html" title="Voltar para a capa">André Fagundes Moreno</a></h2>
-</header>
-<section style="display: flex; flex-wrap: wrap; border-bottom: 1px solid rgba(241,234,223,.14)">
-<figure class="retrato"><img src="andre-parque.jpg" alt="André Fagundes Moreno num parque, de casaco branco" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%"></figure>
-<div class="conteudo">
-<div>
-<ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(241,234,223,.14)"><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)"><i class="fas fa-university fa-fw s-ic" aria-hidden="true"></i>Administração · UFRGS · 3º semestre</li><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)"><i class="fas fa-project-diagram fa-fw s-ic" aria-hidden="true"></i>Iniciação científica (PIBIC)</li><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)"><i class="fas fa-map-marker-alt fa-fw s-ic" aria-hidden="true"></i>Porto Alegre, RS</li><li style="padding: 1rem 1.3rem; border-top: 1px solid rgba(241,234,223,.14)"><i class="far fa-envelope fa-fw s-ic" aria-hidden="true"></i><a href="mailto:fagundesmoreno@icloud.com">fagundesmoreno@icloud.com</a></li></ul>
-<div style="padding: 2rem; font-size: 15px; line-height: 1.7">
-<p style="margin: 0">Estudo Administração na UFRGS. Na iniciação científica, trabalho com cadeias de Markov, Open Quantum Random Walks e outros processos estocásticos, aplicados a problemas de administração e economia.</p>
-</div>
-<div class="volta-box"><a class="tema voltar" href="index.html" aria-label="Voltar para a capa" title="Voltar para a capa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg><span>voltar</span></a></div>
-</div>
-</div>
-</section>
-<div class="traj">
-<h3 class="traj-tit">Trajetória</h3>
-<div class="lt">
-<div class="lt-txt" style="top: 18px; left: 51.4%; max-width: 44%">IC em Processos Estocásticos</div>
-<div class="lt-barra" style="top: 62px; left: 52.0%; width: 45.0%"><span class="lt-pt cheio" style="left: 0%"></span><span class="lt-seta"></span></div>
-<div class="lt-ano traj-ano" style="top: 76px; left: 51.4%">2026/1</div>
-<div class="lt-eixo"></div>
-<div class="lt-barra" style="top: 150px; left: 2.0%; width: 12.5%"><span class="lt-pt cheio" style="left: 0%"></span><span class="lt-pt cheio" style="left: 100%"></span></div>
-<div class="lt-barra" style="top: 150px; left: 39.5%; width: 33.5%"><span class="lt-pt cheio" style="left: 0%"></span><span class="lt-pt vazio" style="left: 100%"></span></div>
-<div class="lt-barra" style="top: 150px; left: 77%; width: 20%"><span class="lt-pt vazio" style="left: 0%"></span><span class="lt-seta"></span></div>
-<div class="lt-barra" style="top: 174px; left: 64.5%; width: 8.5%"><span class="lt-pt cheio" style="left: 0%"></span><span class="lt-pt cheio" style="left: 100%"></span></div>
-<div class="lt-txt" style="top: 200px; left: 63.9%; max-width: 11.5%; font-size: 13px; line-height: 1.3">Monitoria em Cálculo Diferencial e Integral</div>
-<div class="lt-ano traj-ano" style="top: 278px; left: 63.9%">2026/2</div>
-<div class="lt-txt" style="top: 200px; left: 1.4%; max-width: 26%">EJA</div>
-<div class="lt-txt" style="top: 200px; left: 38.9%; max-width: 26%">Administração UFRGS</div>
-<div class="lt-txt" style="top: 200px; left: 76.4%; max-width: 22%">Matemática Profissional UFRGS</div>
-<div class="lt-ano traj-ano" style="top: 252px; left: 1.4%">2024/1</div>
-<div class="lt-ano traj-ano" style="top: 252px; left: 38.9%">2025/2</div>
-<div class="lt-ano traj-ano" style="top: 252px; left: 76.4%">2027/1</div>
-</div>
-<div class="ltv">
-<div class="ltv-eixo"></div>
-<div class="ltv-barra" style="left: calc(56% - 16px); top: 12px; height: 104px"><span class="lt-pt cheio" style="left: 50%; top: 0%"></span><span class="lt-pt cheio" style="left: 50%; top: 100%"></span></div>
-<div class="ltv-barra" style="left: calc(56% - 16px); top: 324px; height: 282px"><span class="lt-pt cheio" style="left: 50%; top: 0%"></span><span class="lt-pt vazio" style="left: 50%; top: 100%"></span></div>
-<div class="ltv-barra" style="left: calc(56% - 30px); top: 532px; height: 74px"><span class="lt-pt cheio" style="left: 50%; top: 0%"></span><span class="lt-pt cheio" style="left: 50%; top: 100%"></span></div>
-<div class="ltv-barra" style="left: calc(56% - 16px); top: 636px; height: 110px"><span class="lt-pt vazio" style="left: 50%; top: 0%"></span><span class="ltv-seta"></span></div>
-<div class="ltv-barra" style="left: calc(56% + 16px); top: 428px; height: 318px"><span class="lt-pt cheio" style="left: 50%; top: 0%"></span><span class="ltv-seta"></span></div>
-<div class="ltv-txt" style="left: 0; top: 3px">EJA<span class="traj-ano ltv-ano">2024/1</span></div>
-<div class="ltv-txt" style="left: 0; top: 315px">Administração UFRGS<span class="traj-ano ltv-ano">2025/2</span></div>
-<div class="ltv-txt" style="left: 0; top: 523px">Monitoria em Cálculo Diferencial e Integral<span class="traj-ano ltv-ano">2026/2</span></div>
-<div class="ltv-txt" style="left: 0; top: 627px">Matemática Profissional UFRGS<span class="traj-ano ltv-ano">2027/1</span></div>
-<div class="ltv-txt ltv-d" style="right: 0; text-align: right; top: 419px">IC em Processos Estocásticos<span class="traj-ano ltv-ano">2026/1</span></div>
-</div>
-</div>
-</main></div>
-</body>
+<body><a href="index.html#sobre">Sobre — André Fagundes Moreno</a></body>
 </html>
