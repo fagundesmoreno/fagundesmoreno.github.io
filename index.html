@@ -127,11 +127,12 @@ a.info-btn{display:block;box-sizing:border-box;text-align:center;text-decoration
       var box=document.getElementById('prev'); if(!box) return;
       var img=box.querySelector('img'), links=document.querySelectorAll('a[data-prev]');
       function pos(e){
-        var z=parseFloat(getComputedStyle(box.parentElement).zoom)||1;
-        var w=box.offsetWidth*z, h=box.offsetHeight*z, x=e.clientX+22, y=e.clientY+22;
-        if(x+w>innerWidth-8) x=e.clientX-w-22;
-        if(y+h>innerHeight-8) y=e.clientY-h-22;
-        box.style.transform='translate3d('+(x/z)+'px,'+(y/z)+'px,0)';
+        box.style.transform='translate3d(0,0,0)';
+        var r0=box.getBoundingClientRect(), k=(r0.width/box.offsetWidth)||1;
+        var w=r0.width, h=r0.height, d=14, x=e.clientX+d, y=e.clientY+d;
+        if(x+w>innerWidth-8) x=e.clientX-w-d;
+        if(y+h>innerHeight-8) y=e.clientY-h-d;
+        box.style.transform='translate3d('+((x-r0.left)/k)+'px,'+((y-r0.top)/k)+'px,0)';
       }
       for(var i=0;i<links.length;i++)(function(a){
         if(a.__prev) return; a.__prev=1;
@@ -161,7 +162,13 @@ function no(k){return nos[k==='root'?'root':'t-'+k]||nos['l-'+k];}
 function ajustar(){
   if(!m.offsetWidth)return;
   if(!nos)coletar();
-  var sx=Math.min(Math.max((innerWidth-96)/W,.92),1.7),sy=Math.min(Math.max((innerHeight-64)/H,.88),1.45);
+  /* cabe sempre na janela, sem rolagem: espaço livre = janela menos o padding da .mm;
+     zoom da largura vem do CSS (media queries); se nem com sy mínimo couber, encolhe o mapa inteiro */
+  m.style.zoom='';
+  var cs=getComputedStyle(m.parentElement),zw=parseFloat(getComputedStyle(m).zoom)||1;
+  var avW=innerWidth-96,avH=innerHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0)-4;
+  var sx=Math.min(Math.max(avW/(W*zw),.92),1.7),sy=Math.min(Math.max(avH/(H*zw),.97),1.45);
+  var z=Math.min(zw,avH/(H*sy),avW/(W*sx));if(z<zw-.001)m.style.zoom=z;
   m.style.width=W*sx+'px';m.style.height=H*sy+'px';
   svg.setAttribute('viewBox','0 0 '+W*sx+' '+H*sy);svg.style.width=W*sx+'px';svg.style.height=H*sy+'px';
   nos.lista.forEach(function(o){o.e.style.left=(o.cx*sx-o.w/2)+'px';o.e.style.top=(o.cy*sy-o.h/2)+'px';});
