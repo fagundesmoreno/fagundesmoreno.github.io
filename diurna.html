@@ -187,14 +187,24 @@ function ajustar(){
   });
   if(circ){circ.setAttribute('cx',circ.__c[0]*sx+ox);circ.setAttribute('cy',circ.__c[1]*sy);}
   }
-  /* centraliza o conjunto (textos, ícones e foto) na janela, não só a foto: o lado dos Projetos é mais largo */
-  por(0);
-  var L=1e9,R=-1e9,mr=m.getBoundingClientRect(),ze=mr.width/m.offsetWidth||1;
-  function med(r){if(r.width<1)return;L=Math.min(L,r.left);R=Math.max(R,r.right);}
-  var tw=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),tn;
-  while(tn=tw.nextNode()){if(!tn.textContent.trim()||tn.parentElement.closest('svg'))continue;var rg=document.createRange();rg.selectNodeContents(tn);med(rg.getBoundingClientRect());}
-  [].forEach.call(m.querySelectorAll('i,img'),function(e){med(e.getBoundingClientRect());});
-  if(R>L)por((innerWidth/2-(L+R)/2)/ze);
+  /* centraliza o conjunto (textos, ícones e foto) dentro do mapa, não só a foto: o lado dos Projetos é mais largo.
+     Mede, sem zoom, onde o texto fica dentro da caixa de cada nó (fração da largura da caixa): assim a conta
+     não depende de como cada navegador (Safari x Chrome) devolve medidas com zoom */
+  var zs=m.style.zoom;m.style.zoom='1';
+  nos.lista.forEach(function(o){
+    var b=o.e.getBoundingClientRect(),a=1e9,z=-1e9;o.fa=null;
+    if(!b.width||o.e.closest('.info'))return;
+    function med(r){if(r.width<1)return;a=Math.min(a,r.left);z=Math.max(z,r.right);}
+    if(o.e.tagName==='IMG')med(b);
+    var tw=document.createTreeWalker(o.e,NodeFilter.SHOW_TEXT),tn;
+    while(tn=tw.nextNode()){if(!tn.textContent.trim()||tn.parentElement.closest('svg,[role=tooltip]'))continue;var rg=document.createRange();rg.selectNodeContents(tn);med(rg.getBoundingClientRect());}
+    [].forEach.call(o.e.querySelectorAll('i,img'),function(e){med(e.getBoundingClientRect());});
+    if(z>a)o.fa=[(a-b.left)/b.width,(z-b.left)/b.width];
+  });
+  m.style.zoom=zs;
+  var L=1e9,R=-1e9;
+  nos.lista.forEach(function(o){if(!o.fa)return;var x0=o.cx*sx-o.w/2;L=Math.min(L,x0+o.fa[0]*o.w);R=Math.max(R,x0+o.fa[1]*o.w);});
+  por(R>L?W*sx/2-(L+R)/2:0);
 }
 ajustar();addEventListener('load',ajustar);addEventListener('resize',ajustar);
 })();</script>
