@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;1,400;1,500&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <style>
-body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 118%, rgba(226,144,79,.18) 0%, transparent 55%), linear-gradient(180deg, #1A1828 0%, #241A29 100%) fixed}
+body{margin:0;min-height:100vh;background:radial-gradient(130% 85% at 50% 115%, rgba(226,144,79,.42) 0%, rgba(226,144,79,.14) 40%, transparent 68%), radial-gradient(90% 55% at 50% -12%, rgba(130,100,190,.24) 0%, transparent 62%), linear-gradient(180deg, #16141F 0%, #2A1C2C 100%) fixed}
 .mm,.mapa{letter-spacing:.04em}
 a{color:#F1EADF;text-decoration:underline;text-decoration-color:rgba(241,234,223,.3);text-decoration-thickness:1px;text-underline-offset:6px;transition:color .3s ease,text-decoration-color .3s ease}
 a:hover,a:focus-visible{color:#E2904F;text-decoration-color:rgba(226,144,79,.75);outline:none}
@@ -34,7 +34,7 @@ a.info-btn{display:block;box-sizing:border-box;text-align:center;text-decoration
 @media (max-width:950px){.mapa{zoom:.56}}
 .mm path{transition:stroke .3s ease}
 .mm .cat{transition:color .3s ease}
-.mm:has(#l-cult:hover) :is(#a-root-proj,#a-proj-ic){stroke:#E2904F}
+.mm:has(#l-cult:hover) :is(#a-root-proj,#a-proj-ic,#a-ic-cult){stroke:#E2904F}
 .mm:has(#l-bm:hover) :is(#a-root-proj,#a-proj-html,#a-html-bm){stroke:#E2904F}
 .mm:has(#l-pc:hover) :is(#a-root-proj,#a-proj-html,#a-html-pc){stroke:#E2904F}
 .mm:has(#l-ph:hover) :is(#a-root-proj,#a-proj-html,#a-html-ph){stroke:#E2904F}
@@ -51,7 +51,11 @@ a.info-btn{display:block;box-sizing:border-box;text-align:center;text-decoration
 .m-txt{text-decoration:underline;text-decoration-color:rgba(241,234,223,.3);text-decoration-thickness:1px;text-underline-offset:5px;transition:color .3s ease,text-decoration-color .3s ease}.lista .m-row:hover .m-txt,.lista .m-row:focus-visible .m-txt{color:#E2904F;text-decoration-color:rgba(226,144,79,.75)}.lista .m-row:focus-visible{outline:none}
 .i-ic{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;box-sizing:border-box;border:1.4px solid currentColor;border-radius:50%;font:italic 600 11px/1 Mulish,sans-serif;letter-spacing:0;vertical-align:-2px}
 .mp-ic{font-size:17px;margin-right:9px;color:#E2904F;vertical-align:0.02em;transition:color .3s ease}
-.mm{width:auto !important;height:auto !important;min-height:100vh !important}.mapa{position:relative !important;left:auto !important;top:auto !important;box-shadow:none !important}
+.prev{position:fixed;left:0;top:0;width:320px;height:200px;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(-9999px,0,0);transition:opacity .15s ease;z-index:50;border:1px solid rgba(226,144,79,.55);box-shadow:0 14px 36px rgba(0,0,0,.5);background:#fff}.prev.on{opacity:1}.prev img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}@media (max-width:760px),(hover:none){.prev{display:none}}
+.proj-txt{cursor:default}.m-sem .m-txt{text-decoration:none;background:none}.m-row.m-sem:hover .m-txt{color:inherit}
+.lista .m-sub{position:relative;padding:1.15rem 1.3rem .5rem 3.3rem;font-size:15px;font-weight:400;font-style:italic;letter-spacing:.04em;text-transform:none}.lista .m-sub::before{content:"";position:absolute;left:28px;top:0;height:calc(1.15rem + .7em);width:13px;border-left:1.5px solid rgba(241,234,223,.34);border-bottom:1.5px solid rgba(241,234,223,.34);border-bottom-left-radius:10px}.lista .m-cat+.m-sub::before{top:-.6rem;height:calc(1.75rem + .7em)}.lista .m-sub::after{content:"";position:absolute;left:37px;top:calc(1.15rem + .7em - 3.6px);width:6px;height:6px;border-top:1.5px solid rgba(241,234,223,.34);border-right:1.5px solid rgba(241,234,223,.34);transform:rotate(45deg)}.lista .m-sub.m-tr{background:linear-gradient(rgba(241,234,223,.34),rgba(241,234,223,.34)) 28px 0/1.5px 100% no-repeat}.lista .m-ul.m-tr{position:relative}.lista .m-ul.m-tr::before{content:"";position:absolute;left:28px;top:0;bottom:-1px;border-left:1.5px solid rgba(241,234,223,.34)}.lista .m-cat+.m-ul.m-tr::before{top:-.6rem}.lista .m-row{padding-left:3.3rem}
+.lista .m-ul{border-bottom:0}.lista .m-ul li{margin-left:44px}.lista .m-ul li:last-child{border-bottom:1px solid rgba(241,234,223,.14)}.lista .m-row{padding-left:calc(3.3rem - 44px)}
+.mm{position:relative !important;left:auto !important;top:auto !important;width:auto !important;height:auto !important;min-height:100vh !important}.mapa{position:relative !important;left:auto !important;top:auto !important;box-shadow:none !important}
 </style>
 </head>
 <body>
@@ -61,45 +65,117 @@ a.info-btn{display:block;box-sizing:border-box;text-align:center;text-decoration
 <div class="lista">
 <header class="m-head"><a class="foto-link m-foto" href="sobre.html" aria-label="Sobre mim"><img src="foto.jpg" alt="Foto de André Fagundes Moreno"></a><h1 class="m-nome"><a class="nome-link" href="sobre.html" title="Sobre mim">André Fagundes Moreno</a></h1></header>
 <div class="m-cat">Projetos</div>
-<div class="m-sub">IC</div>
-<ul class="m-ul"><li><a class="m-row" href="https://fagundesmoreno.github.io/Culturas" target="_blank" rel="noopener"><span class="m-esq"><i class="fas fa-leaf fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Culturas de lavoura</span></span><span class="m-tag"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></span></a></li></ul>
+<div class="m-sub m-tr">IC: análises com cadeias de Markov</div>
+<ul class="m-ul m-tr"><li><a class="m-row" href="https://fagundesmoreno.github.io/Culturas" target="_blank" rel="noopener"><span class="m-esq"><i class="fas fa-leaf fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Movimento de mudança de ranqueamento de culturas de lavoura</span></span><span class="m-tag"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></span></a></li><li><div class="m-row m-sem"><span class="m-esq"><i class="fas fa-globe-europe fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Processo de feminização da emigração brasileira na Europa</span></span></div></li></ul>
 <div class="m-sub">HTML</div>
 <ul class="m-ul"><li><a class="m-row" href="https://fagundesmoreno.github.io/bscmath" target="_blank" rel="noopener"><span class="m-esq"><i class="fas fa-square-root-alt fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Business Mathematics</span></span><span class="m-tag"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></span></a></li><li><a class="m-row" href="https://fagundesmoreno.github.io/curriculosufrgs/" target="_blank" rel="noopener"><span class="m-esq"><i class="fas fa-graduation-cap fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Planejador de Currículos</span></span><span class="m-tag"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></span></a></li><li><a class="m-row" href="https://fagundesmoreno.github.io/cadeirasadmufrgs" target="_blank" rel="noopener"><span class="m-esq"><i class="far fa-calendar-alt fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Planejador de Horários</span></span><span class="m-tag"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></span></a></li></ul>
 <div class="m-cat">Currículo</div>
-<ul class="m-ul"><li><a class="m-row" href="sobre.html"><span class="m-esq"><i class="far fa-user fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Informações pessoais e trajetória</span></span></a></li></ul>
+<ul class="m-ul m-tr"><li><a class="m-row" href="sobre.html"><span class="m-esq"><i class="far fa-user fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Informações pessoais e trajetória</span></span></a></li></ul>
 <div class="m-sub">Links externos</div>
 <ul class="m-ul"><li><a class="m-row" href="http://lattes.cnpq.br/6506750071800771" target="_blank" rel="noopener"><span class="m-esq"><i class="far fa-file-alt fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">Lattes</span></span><span class="m-tag"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></span></a></li><li><a class="m-row" href="https://www.linkedin.com/in/fagundesmoreno" target="_blank" rel="noopener"><span class="m-esq"><i class="fab fa-linkedin-in fa-fw m-ic" aria-hidden="true"></i><span class="m-txt">LinkedIn</span></span><span class="m-tag"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></span></a></li></ul>
 </div>
-<div class="mapa" style="position: absolute; width: 1280px; height: 760px; flex-shrink: 0; left: 0px; top: 0px; font-family: Mulish, system-ui, sans-serif; color: rgb(241, 234, 223); border-radius: 0px; padding-right: 0px; padding-left: 0px; opacity: 1; box-shadow: 0px 2px 8px 0px #00000033">
+<div class="mapa" style="position: absolute; width: 1280px; height: 760px; flex-shrink: 0; left: 70px; top: 68px; font-family: Mulish, system-ui, sans-serif; color: rgb(241, 234, 223); border-radius: 0px; padding-right: 0px; padding-left: 0px; opacity: 1; box-shadow: 0px 2px 8px 0px #00000033">
 <svg aria-hidden="true" viewBox="0 0 1280 760" width="1280" height="760" style="position: absolute; left: 0px; top: 0px; width: 1280px; height: 760px; overflow: visible; fill: none; stroke: rgba(241, 234, 223, 0.34); stroke-width: 1.6; stroke-linecap: round">
 <defs><marker id="ah-b" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M2,2 L12,7 L2,12" fill="none" stroke="rgba(241,234,223,.44)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs>
-<circle cx="640" cy="340" r="92" stroke="#E2904F" stroke-width="1"></circle>
-<path id="a-root-proj" d="M540,340 Q480,332 414,339" marker-end="url(#ah-b)"></path>
-<path id="a-root-curr" d="M740,340 Q805,332 880,339" marker-end="url(#ah-b)"></path>
-<path id="a-proj-ic" d="M300,324 Q232,300 213,232" marker-end="url(#ah-b)"></path>
-<path id="a-proj-html" d="M322,358 Q282,420 262,469" marker-end="url(#ah-b)"></path>
-<path id="a-html-bm" d="M234,516 Q180,570 169,608" marker-end="url(#ah-b)"></path>
-<path id="a-html-pc" d="M262,518 Q330,620 372,670" marker-end="url(#ah-b)"></path>
-<path id="a-html-ph" d="M284,504 Q450,520 509,573" marker-end="url(#ah-b)"></path>
-<path id="a-curr-info" d="M980,324 Q1048,300 1067,232" marker-end="url(#ah-b)"></path>
-<path id="a-curr-ext" d="M958,358 Q998,420 1018,469" marker-end="url(#ah-b)"></path>
-<path id="a-ext-lattes" d="M1012,518 Q975,560 948,620" marker-end="url(#ah-b)"></path>
-<path id="a-ext-li" d="M1048,518 Q1085,560 1112,620" marker-end="url(#ah-b)"></path>
+<circle cx="640.0" cy="340.0" r="92.0" stroke="#E2904F" stroke-width="1"></circle>
+<path id="a-root-proj" d="M540.0,340.0 Q480.0,332.0 414.0,339.0" marker-end="url(#ah-b)"></path>
+<path id="a-root-curr" d="M740.0,340.0 Q805.0,332.0 880.0,339.0" marker-end="url(#ah-b)"></path>
+<path id="a-proj-ic" d="M269.0,337.0 Q201.0,313.0 182.0,245.0" marker-end="url(#ah-b)"></path>
+<path id="a-ic-cult" d="M127.4,175.0 Q127.4,133.0 131.6,105.0" marker-end="url(#ah-b)"></path>
+<path id="a-ic-emi" d="M434.5,203.8 Q534.2,192.7 575.0,137.2" marker-end="url(#ah-b)"></path>
+<path id="a-proj-html" d="M304.1,379.7 Q264.2,427.6 247.7,465.5" marker-end="url(#ah-b)"></path>
+<path id="a-html-bm" d="M186.9,502.1 Q113.8,546.1 103.6,577.0" marker-end="url(#ah-b)"></path>
+<path id="a-html-pc" d="M272.0,518.0 Q335.0,620.0 372.0,670.0" marker-end="url(#ah-b)"></path>
+<path id="a-html-ph" d="M310.0,496.0 Q476.0,512.0 535.0,565.0" marker-end="url(#ah-b)"></path>
+<path id="a-curr-info" d="M1021.0,324.0 Q1080.0,300.0 1090.0,232.0" marker-end="url(#ah-b)"></path>
+<path id="a-curr-ext" d="M1021.0,372.0 Q1052.0,434.0 1063.0,483.0" marker-end="url(#ah-b)"></path>
+<path id="a-ext-lattes" d="M1028.0,539.0 Q997.0,581.0 976.0,641.0" marker-end="url(#ah-b)"></path>
+<path id="a-ext-li" d="M1196.0,532.0 Q1227.0,574.0 1248.0,634.0" marker-end="url(#ah-b)"></path>
 </svg>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <a class="foto-link" href="sobre.html" aria-label="Sobre mim" aria-describedby="info-m"><img src="foto.jpg" alt="Foto de André Fagundes Moreno" style="position: absolute; left: 576px; top: 276px; width: 128px; height: 128px; border-radius: 50%; object-fit: cover; object-position: 52% 28%; border: 2px solid rgba(241,234,223,.34); box-sizing: border-box"></a>
 <h1 style="position: absolute; left: 340px; top: 438px; width: 600px; margin: 0; text-align: center; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 26px; line-height: 36px; letter-spacing: .04em; color: #e2904f"><a class="nome-link" href="sobre.html" aria-describedby="info-m">André Fagundes Moreno</a></h1>
 <div class="info" style="position: absolute; left: 628px; top: 484px; z-index: 10"><div id="info-m" role="tooltip" class="info-tip">Sobre mim<span class="i-ic" aria-hidden="true">i</span></div></div>
 <div id="t-proj" class="cat" style="position: absolute; left: 280px; top: 326px; width: 120px; text-align: center; font-family: Mulish, sans-serif; font-style: italic; font-size: 21px; line-height: 28px; color: #9A93A8">Projetos</div>
-<div id="t-ic" class="cat" style="position: absolute; left: 30px; top: 186px; width: 360px; text-align: center; white-space: nowrap; font-family: Mulish, sans-serif; font-style: italic; font-size: 21px; line-height: 28px; color: #9A93A8">IC: <a id="l-cult" href="https://fagundesmoreno.github.io/Culturas" target="_blank" rel="noopener" style="font-style: normal; font-weight: 500"><i class="fas fa-leaf fa-fw mp-ic" aria-hidden="true"></i>Culturas de lavoura<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a></div>
+<div id="t-ic" class="cat" style="position: absolute; left: 33px; top: 193px; width: 371px; text-align: center; white-space: nowrap; font-family: Mulish, sans-serif; font-style: italic; font-size: 21px; line-height: 28px; color: #9A93A8; height: 15px">IC: análises com cadeias de Markov</div>
+<a id="l-cult" data-prev="previews/culturas.jpg" href="https://fagundesmoreno.github.io/Culturas" target="_blank" rel="noopener" style="left: -50px; position: absolute; top: 37px; width: 420px; white-space: nowrap; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 18px; line-height: 24px"><i class="fas fa-leaf fa-fw mp-ic" aria-hidden="true"></i>Movimento de mudança de ranqueamento<br>de culturas de lavoura<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
+<div id="l-emi" class="proj-txt" style="left: 420px; position: absolute; top: 50px; width: 420px; white-space: nowrap; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 18px; line-height: 24px"><i class="fas fa-globe-europe fa-fw mp-ic" aria-hidden="true"></i>Processo de feminização da emigração<br>brasileira na Europa</div>
 <div id="t-html" class="cat" style="position: absolute; left: 200px; top: 486px; width: 100px; text-align: center; font-family: Mulish, sans-serif; font-style: italic; font-size: 21px; line-height: 28px; color: #9A93A8; font-weight: 400">HTML</div>
-<div id="t-ext" class="cat" style="position: absolute; left: 940px; top: 486px; width: 180px; text-align: center; white-space: nowrap; font-family: Mulish, sans-serif; font-style: italic; font-size: 21px; line-height: 28px; color: #9A93A8; font-weight: 400">Links externos</div>
+<div id="t-ext" class="cat" style="position: absolute; left: 1020px; top: 494px; width: 180px; text-align: center; white-space: nowrap; font-family: Mulish, sans-serif; font-style: italic; font-size: 21px; line-height: 28px; color: #9A93A8; font-weight: 400">Links externos</div>
 <div id="t-curr" class="cat" style="position: absolute; left: 900px; top: 326px; width: 120px; text-align: center; font-family: Mulish, sans-serif; font-style: italic; font-size: 21px; line-height: 28px; color: #9A93A8">Currículo</div>
-<a id="l-bm" href="https://fagundesmoreno.github.io/bscmath" target="_blank" rel="noopener" style="position: absolute; left: 0px; top: 626px; width: 320px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="fas fa-square-root-alt fa-fw mp-ic" aria-hidden="true"></i>Business Mathematics<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
-<a id="l-pc" href="https://fagundesmoreno.github.io/curriculosufrgs/" target="_blank" rel="noopener" style="position: absolute; left: 220px; top: 686px; width: 360px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="fas fa-graduation-cap fa-fw mp-ic" aria-hidden="true"></i>Planejador de Currículos<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
-<a id="l-ph" href="https://fagundesmoreno.github.io/cadeirasadmufrgs" target="_blank" rel="noopener" style="position: absolute; left: 390px; top: 586px; width: 340px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px; padding-right: 0px; padding-left: 0px"><i class="far fa-calendar-alt fa-fw mp-ic" aria-hidden="true"></i>Planejador de Horários<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
-<a id="l-info" href="sobre.html" style="position: absolute; left: 880px; top: 186px; width: 380px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="far fa-user fa-fw mp-ic" aria-hidden="true"></i>Informações pessoais e trajetória</a>
-<a id="l-lattes" href="http://lattes.cnpq.br/6506750071800771" target="_blank" rel="noopener" style="position: absolute; left: 860px; top: 636px; width: 140px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="far fa-file-alt fa-fw mp-ic" aria-hidden="true"></i>Lattes<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
-<a id="l-li" href="https://www.linkedin.com/in/fagundesmoreno" target="_blank" rel="noopener" style="position: absolute; left: 1050px; top: 636px; width: 160px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="fab fa-linkedin-in fa-fw mp-ic" aria-hidden="true"></i>LinkedIn<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
+<a id="l-bm" data-prev="previews/bscmath.jpg" href="https://fagundesmoreno.github.io/bscmath" target="_blank" rel="noopener" style="position: absolute; left: -50px; top: 600px; width: 320px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="fas fa-square-root-alt fa-fw mp-ic" aria-hidden="true"></i>Business Mathematics<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
+<a id="l-pc" data-prev="previews/curriculos.jpg" href="https://fagundesmoreno.github.io/curriculosufrgs/" target="_blank" rel="noopener" style="position: absolute; left: 220px; top: 686px; width: 360px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="fas fa-graduation-cap fa-fw mp-ic" aria-hidden="true"></i>Planejador de Currículos<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
+<a id="l-ph" data-prev="previews/horarios.jpg" href="https://fagundesmoreno.github.io/cadeirasadmufrgs" target="_blank" rel="noopener" style="position: absolute; left: 390px; top: 586px; width: 340px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px; padding-right: 0px; padding-left: 0px"><i class="far fa-calendar-alt fa-fw mp-ic" aria-hidden="true"></i>Planejador de Horários<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
+<a id="l-info" data-prev="previews/sobre.jpg" href="sobre.html" style="position: absolute; left: 938px; top: 186px; width: 380px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="far fa-user fa-fw mp-ic" aria-hidden="true"></i>Informações pessoais e trajetória</a>
+<a id="l-lattes" data-prev="previews/lattes.jpg" href="http://lattes.cnpq.br/6506750071800771" target="_blank" rel="noopener" style="position: absolute; left: 900px; top: 657px; width: 140px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="far fa-file-alt fa-fw mp-ic" aria-hidden="true"></i>Lattes<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
+<a id="l-li" href="https://www.linkedin.com/in/fagundesmoreno" target="_blank" rel="noopener" style="position: absolute; left: 1158px; top: 652px; width: 160px; text-align: center; font-family: Mulish, sans-serif; font-weight: 500; font-size: 21px; line-height: 28px"><i class="fab fa-linkedin-in fa-fw mp-ic" aria-hidden="true"></i>LinkedIn<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" style="display: inline-block; margin-left: 6px; vertical-align: 0.1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.65"><path d="M4 10 L10 4 M5.5 4 H10 V8.5"></path></svg></a>
+<div id="prev" class="prev" aria-hidden="true" style="position: fixed; left: 262px; top: 384px"><img alt=""></div></div>
 </div>
+<script>(function(){
+      var box=document.getElementById('prev'); if(!box) return;
+      var img=box.querySelector('img'), links=document.querySelectorAll('a[data-prev]');
+      function pos(e){
+        var w=box.offsetWidth, h=box.offsetHeight, x=e.clientX+22, y=e.clientY+22;
+        if(x+w>innerWidth-8) x=e.clientX-w-22;
+        if(y+h>innerHeight-8) y=e.clientY-h-22;
+        box.style.transform='translate3d('+x+'px,'+y+'px,0)';
+      }
+      for(var i=0;i<links.length;i++)(function(a){
+        if(a.__prev) return; a.__prev=1;
+        new Image().src=a.getAttribute('data-prev');
+        a.addEventListener('mouseenter',function(e){img.src=a.getAttribute('data-prev');pos(e);box.classList.add('on');});
+        a.addEventListener('mousemove',pos);
+        a.addEventListener('mouseleave',function(){box.classList.remove('on');});
+      })(links[i]);
+    })();</script>
+<script>(function(){
+var m=document.querySelector('.mapa');if(!m)return;
+var W=1280,H=760,svg=m.querySelector('svg'),nos=null,setas=[],circ=svg&&svg.querySelector('circle');
+function coletar(){
+  nos={};
+  [].forEach.call(m.querySelectorAll('[style*="position: absolute"]'),function(e){
+    if(e===svg)return;
+    var o={e:e,l:parseFloat(e.style.left)||0,t:parseFloat(e.style.top)||0,w:e.offsetWidth,h:e.offsetHeight};
+    o.cx=o.l+o.w/2;o.cy=o.t+o.h/2;(nos.lista=nos.lista||[]).push(o);
+    if(e.id)nos[e.id]=o;if(e.tagName==='IMG')nos.root=o;
+  });
+  [].forEach.call(svg.querySelectorAll('path[id^="a-"]'),function(p){
+    var k=p.id.split('-');setas.push({p:p,d:p.getAttribute('d'),a:k[1],b:k[2]});
+  });
+  if(circ)circ.__c=[+circ.getAttribute('cx'),+circ.getAttribute('cy')];
+}
+function no(k){return nos[k==='root'?'root':'t-'+k]||nos['l-'+k];}
+function ajustar(){
+  if(!m.offsetWidth)return;
+  if(!nos)coletar();
+  var sx=Math.min(Math.max((innerWidth-96)/W,.92),1.7),sy=Math.min(Math.max((innerHeight-64)/H,.88),1.45);
+  m.style.width=W*sx+'px';m.style.height=H*sy+'px';
+  svg.setAttribute('viewBox','0 0 '+W*sx+' '+H*sy);svg.style.width=W*sx+'px';svg.style.height=H*sy+'px';
+  nos.lista.forEach(function(o){o.e.style.left=(o.cx*sx-o.w/2)+'px';o.e.style.top=(o.cy*sy-o.h/2)+'px';});
+  function desl(k){var o=no(k);return o?[o.cx*(sx-1),o.cy*(sy-1)]:null;}
+  setas.forEach(function(s){
+    var da=desl(s.a),db=desl(s.b),i=0,n=(s.d.match(/-?[\d.]+,-?[\d.]+/g)||[]).length;
+    s.p.setAttribute('d',s.d.replace(/(-?[\d.]+),(-?[\d.]+)/g,function(_,x,y){
+      x=+x;y=+y;var d;
+      if(da&&db)d=i===0?da:(i===n-1?db:[(da[0]+db[0])/2,(da[1]+db[1])/2]);else d=[x*(sx-1),y*(sy-1)];
+      i++;return (x+d[0]).toFixed(1)+','+(y+d[1]).toFixed(1);
+    }));
+  });
+  if(circ){circ.setAttribute('cx',circ.__c[0]*sx);circ.setAttribute('cy',circ.__c[1]*sy);}
+}
+ajustar();addEventListener('load',ajustar);addEventListener('resize',ajustar);
+})();</script>
 </body>
 </html>
