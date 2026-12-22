@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(localStorage.getItem('tema')==='dia')document.documentElement.classList.add('dia')}catch(e){}</script>
+<title>PFAR • Plan. Focus. Analyze. Repeat. — André Fagundes Moreno</title>
+<meta name="description" content="PFAR (Plan. Focus. Analyze. Repeat.): aplicativo de Mac e iPad que registra o tempo de estudo e compara a semana planejada com a semana real. Projeto de André Fagundes Moreno.">
+<link rel="canonical" href="https://fagundesmoreno.github.io/pfar/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* mesmas fontes, medidas e cores da capa (site-sem-fotos/index.html) */
+:root{--fundo:#1C1724;--texto:#cec4b5;--corpo:#F1EADF;--categorias:#9A93A8;--nome:#E2904F;--marcaNome:#4A2F27;--links:#e2904f;--marcaLinks:#4a2f2700;--marcaLinksHover:#6f4932;--corSetas:#5E5560}
+html.dia{--fundo:#f0fff7;--texto:#1F2A24;--corpo:#1F2A24;--categorias:#5F6B66;--nome:#1F5C36;--marcaNome:#A2FFB3;--links:#2a3f32;--marcaLinks:#a2ffb300;--marcaLinksHover:#D2FFDA;--corSetas:#ccd2ce}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--fundo);color:var(--texto);font:400 16px/1.7 Mulish,system-ui,sans-serif;letter-spacing:.04em}
+main{width:min(50rem,100%);margin:0 auto;padding:96px 0 48px}
+@media (max-width:840px){main{width:auto;margin:0 20px}}
+p{margin:0;color:var(--corpo);text-wrap:pretty}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--links);outline-offset:3px}
+
+.tema{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--texto) 30%,transparent);background:var(--fundo);color:var(--links);text-decoration:none;cursor:pointer;padding:0;transition:background-color .3s ease,border-color .3s ease}
+.tema:hover,.tema:focus-visible{background:var(--marcaLinksHover);border-color:var(--marcaLinksHover)}
+.tema svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.voltar{position:static;display:inline-flex;width:auto;padding:0 16px 0 12px;gap:8px;border-radius:22px;font:600 14px/1 Mulish,sans-serif;letter-spacing:.04em}
+.volta-topo{position:absolute;top:24px;left:24px;right:auto}
+html.dia .ic-sol,html:not(.dia) .ic-lua,html.dia .n,html:not(.dia) .d{display:none}
+
+.m-head{padding:1.4rem 1.3rem;border-top:1px solid color-mix(in srgb,var(--texto) 12%,transparent);border-bottom:1px solid color-mix(in srgb,var(--texto) 12%,transparent)}
+.m-nome{margin:0 0 .6rem;font-family:"Space Mono",monospace;font-weight:700;font-size:18px;line-height:1.4;letter-spacing:.04em;color:var(--nome)}
+.m-nome span{background:linear-gradient(transparent 52%,var(--marcaNome) 52%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.m-head p{padding:0 4px}
+.m-cat{margin:0;padding:1.8rem 1.3rem .7rem;font-style:italic;font-weight:400;font-size:17px;line-height:1.25;color:var(--categorias)}
+.m-sub{position:relative;margin:0;padding:1.15rem 1.3rem .5rem 3.3rem;font-size:15px;line-height:1.25;font-weight:400;font-style:italic;color:var(--categorias)}
+.m-sub::before{content:"";position:absolute;left:28px;top:0;height:calc(1.15rem + .7em);width:13px;border-left:1.5px solid var(--corSetas);border-bottom:1.5px solid var(--corSetas);border-bottom-left-radius:10px}
+.m-cat+.m-sub::before{top:calc(-.6rem + 6px);height:calc(1.75rem + .7em - 6px)}
+.m-sub::after{content:"";position:absolute;left:37px;top:calc(1.15rem + .7em - 3.6px);width:6px;height:6px;border-top:1.5px solid var(--corSetas);border-right:1.5px solid var(--corSetas);transform:rotate(45deg)}
+.m-tr{background:linear-gradient(var(--corSetas),var(--corSetas)) 28px 0/1.5px 100% no-repeat}
+.bloco{padding:.35rem 0 1.7rem 44px}
+.bloco p{padding-left:8.8px;padding-right:1.3rem}
+.tela{margin-top:16px;border:1px solid color-mix(in srgb,var(--texto) 14%,transparent);background:color-mix(in srgb,var(--texto) 6%,transparent)}
+.pequena{width:302px;max-width:100%}
+.m-ul{margin:0;padding:0 0 0 44px;list-style:none}
+.m-ul li{padding:1rem 1.3rem 1rem 8.8px;border-top:1px solid color-mix(in srgb,var(--texto) 12%,transparent);color:var(--corpo)}
+.m-ul li:last-child{border-bottom:1px solid color-mix(in srgb,var(--texto) 12%,transparent)}
+.m-ul b{display:block;font-weight:500;color:var(--links)}
+.rodape{margin-top:2.4rem;padding:1.4rem 1.3rem;border-top:1px solid color-mix(in srgb,var(--texto) 12%,transparent);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.rodape p{font-size:14px;line-height:1.6;color:var(--categorias)}
+.rodape .tema{flex:none}
+@media (max-width:560px){.rodape{flex-direction:column;align-items:flex-start}.bloco p{padding-right:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.registros{padding:0;margin-top:18px}
+.par{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 28px}
+.solta{width:240px;max-width:100%;margin-top:16px}
+</style>
+</head>
+<body>
+<a class="tema voltar volta-topo" href="../" aria-label="Voltar para a capa" title="Voltar para a capa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>voltar</span></a>
+<button class="tema" id="tema" aria-label="Trocar entre tema diurno e noturno" title="Trocar tema">
+  <svg class="ic-lua" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  <svg class="ic-sol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<main>
+  <header class="m-head">
+    <h1 class="m-nome"><span>PFAR • Plan. Focus. Analyze. Repeat.</span></h1>
+    <p>Aplicativo de Mac e iPad que registra o tempo de estudo e compara a semana planejada com a semana real.</p>
+  </header>
+
+  <h2 class="m-cat">Sessão</h2>
+  <h3 class="m-sub m-tr">Antes</h3>
+  <div class="bloco m-tr">
+    <p>Escolho a atividade, escrevo a intenção, marco o que já preparei e digo quanto tempo acho que vai levar.</p>
+    <div class="tela pequena"><img class="d" src="img/iniciar-peq-dia.webp" alt="Tela Preparar a sessão, com intenção, subgrupo, lista de preparação e tempo esperado de 50 minutos." width="600" height="1362"><img class="n" src="img/iniciar-peq-noite.webp" alt="Tela Preparar a sessão, com intenção, subgrupo, lista de preparação e tempo esperado de 50 minutos." width="600" height="1362"></div>
+  </div>
+  <h3 class="m-sub m-tr">Durante</h3>
+  <div class="bloco m-tr">
+    <p>O relógio corre e o que eu registro no meio da sessão fica anotado com o horário.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/sessao-cel-dia.webp" width="960" height="940"><img src="img/sessao-dia.webp" alt="Janela do PFAR durante uma sessão de Matemática: relógio em 32 minutos, intenção da sessão, uma nota e uma distração anotadas." width="2000" height="1380" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/sessao-cel-noite.webp" width="960" height="940"><img src="img/sessao-noite.webp" alt="Janela do PFAR durante uma sessão de Matemática: relógio em 32 minutos, intenção da sessão, uma nota e uma distração anotadas." width="2000" height="1380" loading="lazy"></picture></div>
+    <ul class="m-ul registros">
+      <li><b>Distração</b>Toco numa da lista ou descrevo outra. O relógio continua.</li>
+      <li><b>Nota</b>Escrevo uma ideia para não perder. O relógio também continua.</li>
+      <li><b>Respirar</b>Um balão no canto da tela guia a respiração, sem bloquear o que estou fazendo.</li>
+      <li><b>Break</b>Cobre a tela inteira e conta separado do foco.</li>
+      <li><b>Pausa</b>Para o relógio. Não conta como foco nem como break.</li>
+    </ul>
+    <div class="par">
+      <div class="tela pequena"><img class="d" src="img/distracao-dia.webp" alt="Tela Distração, com celular, redes sociais, barulho, conversa e outras opções para tocar." width="600" height="674" loading="lazy"><img class="n" src="img/distracao-noite.webp" alt="Tela Distração, com celular, redes sociais, barulho, conversa e outras opções para tocar." width="600" height="674" loading="lazy"></div>
+      <div class="solta"><img class="d" src="img/respirar-dia.webp" alt="Balão de respiração com um círculo, a instrução de expirar pela boca e o tempo que falta." width="480" height="540" loading="lazy"><img class="n" src="img/respirar-noite.webp" alt="Balão de respiração com um círculo, a instrução de expirar pela boca e o tempo que falta." width="480" height="540" loading="lazy"></div>
+    </div>
+  </div>
+  <h3 class="m-sub m-tr">Barra pequena</h3>
+  <div class="bloco m-tr">
+    <p>A janela pode virar uma barra que fica por cima das outras. Passando o mouse aparecem os botões de break, pausa, nota, distração, respirar e fim.</p>
+    <div class="tela pequena"><img class="d" src="img/mini-dia.webp" alt="Barra pequena do PFAR com a atividade Matemática e o tempo da sessão." width="600" height="104" loading="lazy"><img class="n" src="img/mini-noite.webp" alt="Barra pequena do PFAR com a atividade Matemática e o tempo da sessão." width="600" height="104" loading="lazy"></div>
+  </div>
+  <h3 class="m-sub">Depois</h3>
+  <div class="bloco">
+    <p>O PFAR mostra o tempo real ao lado do esperado. Dou notas de 1 a 5 para a sessão e deixo o próximo passo escrito.</p>
+    <div class="tela pequena"><img class="d" src="img/fim-peq-dia.webp" alt="Tela Sessão concluída, com tempo de foco, notas de 1 a 5 e próximos passos." width="600" height="1314" loading="lazy"><img class="n" src="img/fim-peq-noite.webp" alt="Tela Sessão concluída, com tempo de foco, notas de 1 a 5 e próximos passos." width="600" height="1314" loading="lazy"></div>
+  </div>
+
+  <h2 class="m-cat">Dia</h2>
+  <h3 class="m-sub">Acerto de contas</h3>
+  <div class="bloco">
+    <p>No fim do dia, o plano ao lado do que foi feito, as tarefas do calendário e a frequência cardíaca no estudo e na aula. Depois respondo o que faltou, se estou satisfeito e o que gostaria de não ter feito. Depois das 18h ele abre sozinho quando desbloqueio o Mac.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/acerto-cel-dia.webp" width="600" height="1456"><img src="img/acerto-dia.webp" alt="Acerto de contas: blocos do plano feitos e não feitos, tarefas do dia, frequência cardíaca e as perguntas de fim de dia respondidas." width="2000" height="1360" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/acerto-cel-noite.webp" width="600" height="1456"><img src="img/acerto-noite.webp" alt="Acerto de contas: blocos do plano feitos e não feitos, tarefas do dia, frequência cardíaca e as perguntas de fim de dia respondidas." width="2000" height="1360" loading="lazy"></picture></div>
+  </div>
+
+  <h2 class="m-cat">Semana</h2>
+  <h3 class="m-sub m-tr">Planejada</h3>
+  <div class="bloco m-tr">
+    <p>Na Rotina, cada bloco tem dia, hora e duração. Dá para ter rotinas diferentes para dias com aula, dias sem aula e fim de semana, e criar outras.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/planejar-cel-dia.webp" width="960" height="1280"><img src="img/planejar-dia.webp" alt="Grade da semana planejada, com aulas, estudo, almoço, academia e Anki de segunda a sexta." width="2000" height="1400" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/planejar-cel-noite.webp" width="960" height="1280"><img src="img/planejar-noite.webp" alt="Grade da semana planejada, com aulas, estudo, almoço, academia e Anki de segunda a sexta." width="2000" height="1400" loading="lazy"></picture></div>
+  </div>
+  <h3 class="m-sub m-tr">Real</h3>
+  <div class="bloco m-tr">
+    <p>A mesma grade com o que foi feito: as sessões registradas e os treinos do Apple Health. Em cima, quanto do plano foi cumprido em cada categoria.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/semana-cel-dia.webp" width="1240" height="1920"><img src="img/semana-dia.webp" alt="Semana real: porcentagem cumprida por categoria, volume contra a meta e a grade com as sessões feitas em cada dia." width="2000" height="2020" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/semana-cel-noite.webp" width="1240" height="1920"><img src="img/semana-noite.webp" alt="Semana real: porcentagem cumprida por categoria, volume contra a meta e a grade com as sessões feitas em cada dia." width="2000" height="2020" loading="lazy"></picture></div>
+  </div>
+  <h3 class="m-sub">Plano e cumprido</h3>
+  <div class="bloco">
+    <p>Dia por dia, o plano ao lado do que foi feito. A comparação é por tarefa: se eu fiz em outro horário, conta como feito.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/lista-cel-dia.webp" width="960" height="1280"><img src="img/lista-dia.webp" alt="Lista por dia com duas colunas, plano e cumprido, mostrando o que foi feito e o que não foi." width="2000" height="1400" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/lista-cel-noite.webp" width="960" height="1280"><img src="img/lista-noite.webp" alt="Lista por dia com duas colunas, plano e cumprido, mostrando o que foi feito e o que não foi." width="2000" height="1400" loading="lazy"></picture></div>
+  </div>
+
+<h2 class="m-cat">Relatórios</h2>
+  <h3 class="m-sub m-tr">Semanal</h3>
+  <div class="bloco m-tr">
+    <p>As horas de cada dia por atividade, os dias seguidos de estudo e a comparação com as semanas anteriores. No domingo ele abre sozinho.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/rel-semanal-cel-dia.webp" width="1120" height="1632"><img src="img/rel-semanal-dia.webp" alt="Relatório semanal: total de foco e de breaks, horas por dia e atividade, calendário dos últimos 365 dias e barras das últimas 16 semanas." width="2000" height="2626" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/rel-semanal-cel-noite.webp" width="1120" height="1632"><img src="img/rel-semanal-noite.webp" alt="Relatório semanal: total de foco e de breaks, horas por dia e atividade, calendário dos últimos 365 dias e barras das últimas 16 semanas." width="2000" height="2626" loading="lazy"></picture></div>
+  </div>
+  <h3 class="m-sub">Mensal</h3>
+  <div class="bloco">
+    <p>O mesmo relatório com todos os dias do mês. Os dois também mostram o horário mais produtivo, a duração dos blocos de foco, o tempo estimado contra o real e as distrações mais comuns.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/rel-mensal-cel-dia.webp" width="1120" height="2216"><img src="img/rel-mensal-dia.webp" alt="Relatório mensal: total de foco e de breaks e as horas de cada dia de dezembro por atividade." width="2000" height="1934" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/rel-mensal-cel-noite.webp" width="1120" height="2216"><img src="img/rel-mensal-noite.webp" alt="Relatório mensal: total de foco e de breaks e as horas de cada dia de dezembro por atividade." width="2000" height="1934" loading="lazy"></picture></div>
+  </div>
+
+  <h2 class="m-cat">Aparência</h2>
+  <h3 class="m-sub m-tr">Modo claro e modo escuro</h3>
+  <div class="bloco m-tr">
+    <p>O PFAR fica claro das 7h às 18h e escuro no resto do dia. O botão no canto desta página troca o tema do site e o das telas.</p>
+    <div class="tela"><picture><source media="(max-width:760px)" srcset="img/claro-escuro-cel.webp" width="960" height="1280"><img src="img/claro-escuro.webp" alt="A mesma tela da Rotina dividida ao meio: à esquerda no modo claro, à direita no modo escuro." width="2000" height="1400" loading="lazy"></picture></div>
+  </div>
+  <h3 class="m-sub">iPad</h3>
+  <div class="bloco">
+    <p>As mesmas telas, com botões maiores para o dedo. Os registros ficam no iCloud Drive e aparecem nos dois aparelhos.</p>
+    <div class="tela"><img class="d" src="img/ipad-dia.webp" alt="PFAR no iPad durante uma sessão de Economia." width="2000" height="1389" loading="lazy"><img class="n" src="img/ipad-noite.webp" alt="PFAR no iPad durante uma sessão de Economia." width="2000" height="1389" loading="lazy"></div>
+  </div>
+
+  <h2 class="m-cat">Também tem</h2>
+  <ul class="m-ul">
+    <li><b>Revisões</b>O que aprendi volta para revisar em 2, 7, 15 e 30 dias, depois em 3 e 6 meses, 1 e 2 anos.</li>
+    <li><b>Saúde</b>Sono e treinos vindos do Apple Health.</li>
+    <li><b>Things e Calendário</b>As tarefas do dia aparecem na hora de preparar a sessão.</li>
+    <li><b>Tempo livre</b>Uma lista minha do que fazer quando não estou estudando.</li>
+  </ul>
+
+  <footer class="rodape">
+    <p>As telas usam dados de exemplo. O PFAR é de uso pessoal e não está disponível para baixar.</p>
+    <a class="tema voltar" href="../" aria-label="Voltar para a capa" title="Voltar para a capa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>voltar</span></a>
+  </footer>
+</main>
+<script>
+document.getElementById('tema').onclick=function(){
+  var dia=document.documentElement.classList.toggle('dia');
+  try{localStorage.setItem('tema',dia?'dia':'noite')}catch(e){}
+};
+</script>
+</body>
+</html>
