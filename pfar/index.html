@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PFAR", "alternateName": "PFAR • Plan. Focus. Analyze. Repeat.", "url": "https://fagundesmoreno.github.io/pfar/", "description": "PFAR (Plan. Focus. Analyze. Repeat.) é um app de Mac e iPad para planejar a semana, cronometrar o estudo e comparar o plano com o que foi feito.", "applicationCategory": "EducationalApplication", "operatingSystem": "macOS, iPadOS", "inLanguage": "pt-BR", "featureList": ["Preparar a sessão com intenção, subgrupo, checklist e tempo esperado", "Cronometrar o foco e registrar distrações, notas, breaks e pausas durante a sessão", "Balão de respiração guiada sem interromper a sessão", "Acerto de contas do dia: plano, tarefas do calendário e frequência cardíaca", "Rotina com a semana planejada e a semana real", "Relatórios semanal e mensal do tempo de estudo", "Revisões espaçadas de 2 dias a 2 anos", "Sono e treinos do Apple Health", "Tarefas do Things e do Calendário"], "image": "https://fagundesmoreno.github.io/pfar/img/pfar.jpg", "screenshot": ["https://fagundesmoreno.github.io/pfar/img/sessao-dia.webp", "https://fagundesmoreno.github.io/pfar/img/semana-dia.webp", "https://fagundesmoreno.github.io/pfar/img/rel-semanal-dia.webp", "https://fagundesmoreno.github.io/pfar/img/acerto-dia.webp"], "author": {"@type": "Person", "name": "André Fagundes Moreno", "url": "https://fagundesmoreno.github.io/"}}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PFAR", "alternateName": "PFAR • Plan. Focus. Analyze. Repeat.", "url": "https://fagundesmoreno.github.io/pfar/", "description": "PFAR (Plan. Focus. Analyze. Repeat.) é um app de Mac e iPad para planejar a semana, cronometrar o estudo e comparar o plano com o que foi feito.", "applicationCategory": "EducationalApplication", "operatingSystem": "macOS, iPadOS", "inLanguage": "pt-BR", "featureList": ["Preparar a sessão com intenção, subgrupo, checklist e tempo esperado", "Cronometrar o foco e registrar distrações, notas, breaks e pausas durante a sessão", "Plano se… então… para quando travar no meio da sessão", "Balão de respiração guiada sem interromper a sessão", "Respirar antes de começar, em tela cheia, sem virar sessão", "Tela cheia cobrando registro depois de um tempo sem nada anotado", "Cobrança do Slacking Off, que fecha a aba ou o app da distração ao encerrar", "Acerto de contas do dia: plano, tarefas do calendário e frequência cardíaca", "Rotina com a semana planejada e a semana real", "Relatórios semanal e mensal do tempo de estudo", "Revisões espaçadas de 2 dias a 2 anos", "Sono e treinos do Apple Health", "Tarefas do Things e do Calendário"], "image": "https://fagundesmoreno.github.io/pfar/img/pfar.jpg", "screenshot": ["https://fagundesmoreno.github.io/pfar/img/sessao-dia.webp", "https://fagundesmoreno.github.io/pfar/img/semana-dia.webp", "https://fagundesmoreno.github.io/pfar/img/rel-semanal-dia.webp", "https://fagundesmoreno.github.io/pfar/img/acerto-dia.webp"], "author": {"@type": "Person", "name": "André Fagundes Moreno", "url": "https://fagundesmoreno.github.io/"}}
 </script>
 <link rel="canonical" href="https://fagundesmoreno.github.io/pfar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,7 +79,7 @@ html.dia .ic-sol,html:not(.dia) .ic-lua,html.dia .n,html:not(.dia) .d{display:no
 <main>
   <header class="m-head">
     <h1 class="m-nome"><span>PFAR • Plan. Focus. Analyze. Repeat.</span></h1>
-    <p>O PFAR é um aplicativo de Mac e iPad para planejar a semana, cronometrar o estudo e comparar o plano com o que foi feito. Ele registra cada sessão com foco, breaks, notas e distrações, faz o acerto de contas do dia, gera relatórios semanal e mensal e traz o sono e os treinos do Apple Health.</p>
+    <p>O PFAR é um aplicativo de Mac e iPad para planejar a semana, cronometrar o estudo e comparar o plano com o que foi feito. Ele registra cada sessão com foco, breaks, notas e distrações, faz o acerto de contas do dia, cobra registro em tela cheia quando o tempo passa sem nada anotado, gera relatórios semanal e mensal e traz o sono e os treinos do Apple Health.</p>
   </header>
 
   <h2 class="m-cat">Sessão</h2>
@@ -87,6 +87,11 @@ html.dia .ic-sol,html:not(.dia) .ic-lua,html.dia .n,html:not(.dia) .d{display:no
   <div class="bloco m-tr">
     <p>Escolho a atividade, escrevo a intenção, marco o que já preparei e digo quanto tempo acho que vai levar.</p>
     <div class="tela pequena"><img class="d" src="img/iniciar-peq-dia.webp" alt="Tela Preparar a sessão, com intenção, subgrupo, lista de preparação e tempo esperado de 50 minutos." width="600" height="1362"><img class="n" src="img/iniciar-peq-noite.webp" alt="Tela Preparar a sessão, com intenção, subgrupo, lista de preparação e tempo esperado de 50 minutos." width="600" height="1362"></div>
+    <ul class="m-ul registros">
+      <li><b>Se… então…</b>No fim da tela, o plano para quando eu travar: escrevo o que pode acontecer e o que eu faço quando acontecer. Fica guardado junto com a sessão.</li>
+      <li><b>Respirar antes</b>Dois minutos em tela cheia, antes de começar. Não vira sessão nem entra no tempo de estudo: quando acaba eu volto para esta tela, com tudo o que já estava escrito.</li>
+    </ul>
+    <div class="tela"><img src="img/respirar-antes.webp" alt="Tela cheia preta com um círculo azul, a instrução de expirar longo pela boca, o tempo que falta e a explicação do suspiro cíclico." width="2000" height="1176" loading="lazy"></div>
   </div>
   <h3 class="m-sub m-tr">Durante</h3>
   <div class="bloco m-tr">
@@ -111,44 +116,56 @@ html.dia .ic-sol,html:not(.dia) .ic-lua,html.dia .n,html:not(.dia) .d{display:no
   </div>
   <h3 class="m-sub">Depois</h3>
   <div class="bloco">
-    <p>O PFAR mostra o tempo real ao lado do esperado. Dou notas de 1 a 5 para a sessão e deixo o próximo passo escrito.</p>
+    <p>O PFAR mostra o tempo real ao lado do esperado. Dou notas de 1 a 5 para a sessão e deixo o próximo passo escrito. Ao salvar, aparece por alguns segundos o que a sessão comprou: os minutos, os dias seguidos de estudo e o acumulado da semana.</p>
     <div class="tela pequena"><img class="d" src="img/fim-peq-dia.webp" alt="Tela Sessão concluída, com tempo de foco, notas de 1 a 5 e próximos passos." width="600" height="1314" loading="lazy"><img class="n" src="img/fim-peq-noite.webp" alt="Tela Sessão concluída, com tempo de foco, notas de 1 a 5 e próximos passos." width="600" height="1314" loading="lazy"></div>
+  </div>
+
+  <h2 class="m-cat">Tela cheia</h2>
+  <h3 class="m-sub m-tr">Sem registro</h3>
+  <div class="bloco m-tr">
+    <p>Passado um tempo sem nada registrado, o PFAR toma a tela inteira e diz há quantos minutos está assim. Dá para registrar na hora, dizer que estou em Slacking Off, ou dispensar — o Dispensar só destrava quando a contagem ao lado dele chega a zero.</p>
+    <div class="tela"><img src="img/cobranca.webp" alt="Tela cheia preta com o texto Sem registro há 23 min, a hora da última sessão e os botões Registrar agora, Slacking Off e Dispensar com uma contagem." width="2000" height="912" loading="lazy"></div>
+  </div>
+  <h3 class="m-sub">Slacking Off</h3>
+  <div class="bloco">
+    <p>Dentro do Slacking Off a tela volta de tempos em tempos e diz há quanto tempo eu estou nele. Para continuar eu tenho que digitar quantos minutos, e a espera do botão cresce a cada vez que eu adio. O checkbox fecha junto a aba — ou o app inteiro, quando não é navegador — que estava na frente quando esta tela abriu; marcado, encerrar deixa de ter espera.</p>
+    <div class="tela"><img src="img/slacking.webp" alt="Tela cheia preta com o texto Ainda em Slacking Off?, campo de minutos, o checkbox Fechar a aba YouTube do Safari, o botão Encerrar agora sem espera e o botão Continuar por ainda travado." width="2000" height="912" loading="lazy"></div>
   </div>
 
   <h2 class="m-cat">Dia</h2>
   <h3 class="m-sub">Acerto de contas</h3>
   <div class="bloco">
     <p>No fim do dia, o plano ao lado do que foi feito, as tarefas do calendário e a frequência cardíaca no estudo e na aula. Depois respondo o que faltou, se estou satisfeito e o que gostaria de não ter feito. Depois das 18h ele abre sozinho quando desbloqueio o Mac.</p>
-    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/acerto-cel-dia.webp" width="600" height="1456"><img src="img/acerto-dia.webp" alt="Acerto de contas: blocos do plano feitos e não feitos, tarefas do dia, frequência cardíaca e as perguntas de fim de dia respondidas." width="2000" height="1360" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/acerto-cel-noite.webp" width="600" height="1456"><img src="img/acerto-noite.webp" alt="Acerto de contas: blocos do plano feitos e não feitos, tarefas do dia, frequência cardíaca e as perguntas de fim de dia respondidas." width="2000" height="1360" loading="lazy"></picture></div>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/acerto-cel-dia.webp" width="600" height="1600"><img src="img/acerto-dia.webp" alt="Acerto de contas: blocos do plano feitos e não feitos, tarefas do dia, frequência cardíaca e as perguntas de fim de dia respondidas." width="2000" height="1360" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/acerto-cel-noite.webp" width="600" height="1600"><img src="img/acerto-noite.webp" alt="Acerto de contas: blocos do plano feitos e não feitos, tarefas do dia, frequência cardíaca e as perguntas de fim de dia respondidas." width="2000" height="1360" loading="lazy"></picture></div>
   </div>
 
   <h2 class="m-cat">Semana</h2>
   <h3 class="m-sub m-tr">Planejada</h3>
   <div class="bloco m-tr">
-    <p>Na Rotina, cada bloco tem dia, hora e duração. Dá para ter rotinas diferentes para dias com aula, dias sem aula e fim de semana, e criar outras.</p>
+    <p>Na Rotina, cada bloco tem dia, hora e duração. Dá para ter rotinas diferentes para dias com aula, dias sem aula e fim de semana, e criar outras. Em cima ficam as metas da semana — horas de estudo, treinos e sono — junto com o número de conflitos e de alertas da grade.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/planejar-cel-dia.webp" width="960" height="1280"><img src="img/planejar-dia.webp" alt="Grade da semana planejada, com aulas, estudo, almoço, academia e Anki de segunda a sexta." width="2000" height="1400" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/planejar-cel-noite.webp" width="960" height="1280"><img src="img/planejar-noite.webp" alt="Grade da semana planejada, com aulas, estudo, almoço, academia e Anki de segunda a sexta." width="2000" height="1400" loading="lazy"></picture></div>
   </div>
   <h3 class="m-sub m-tr">Real</h3>
   <div class="bloco m-tr">
-    <p>A mesma grade com o que foi feito: as sessões registradas e os treinos do Apple Health. Em cima, quanto do plano foi cumprido em cada categoria.</p>
+    <p>A mesma grade com o que foi feito: as sessões registradas, e os treinos e o sono do Apple Health. Em cima, a adesão por categoria — quanto do que estava planejado foi mesmo feito — e o volume da semana contra a meta. Dá para andar de uma semana para a outra, e cada dia diz qual rotina valeu nele.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/semana-cel-dia.webp" width="1240" height="1920"><img src="img/semana-dia.webp" alt="Semana real: porcentagem cumprida por categoria, volume contra a meta e a grade com as sessões feitas em cada dia." width="2000" height="2020" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/semana-cel-noite.webp" width="1240" height="1920"><img src="img/semana-noite.webp" alt="Semana real: porcentagem cumprida por categoria, volume contra a meta e a grade com as sessões feitas em cada dia." width="2000" height="2020" loading="lazy"></picture></div>
   </div>
   <h3 class="m-sub">Plano e cumprido</h3>
   <div class="bloco">
-    <p>Dia por dia, o plano ao lado do que foi feito. A comparação é por tarefa: se eu fiz em outro horário, conta como feito.</p>
+    <p>Dia por dia, o plano ao lado do que foi feito, com quantos blocos fecharam. A comparação é por tarefa: se eu fiz em outro horário, conta como feito. Em cada dia aparece qual rotina o app escolheu, e dá para trocar na mão.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/lista-cel-dia.webp" width="960" height="1280"><img src="img/lista-dia.webp" alt="Lista por dia com duas colunas, plano e cumprido, mostrando o que foi feito e o que não foi." width="2000" height="1400" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/lista-cel-noite.webp" width="960" height="1280"><img src="img/lista-noite.webp" alt="Lista por dia com duas colunas, plano e cumprido, mostrando o que foi feito e o que não foi." width="2000" height="1400" loading="lazy"></picture></div>
   </div>
 
 <h2 class="m-cat">Relatórios</h2>
   <h3 class="m-sub m-tr">Semanal</h3>
   <div class="bloco m-tr">
-    <p>As horas de cada dia por atividade, os dias seguidos de estudo e a comparação com as semanas anteriores. No domingo ele abre sozinho.</p>
-    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/rel-semanal-cel-dia.webp" width="1120" height="1632"><img src="img/rel-semanal-dia.webp" alt="Relatório semanal: total de foco e de breaks, horas por dia e atividade, calendário dos últimos 365 dias e barras das últimas 16 semanas." width="2000" height="2626" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/rel-semanal-cel-noite.webp" width="1120" height="1632"><img src="img/rel-semanal-noite.webp" alt="Relatório semanal: total de foco e de breaks, horas por dia e atividade, calendário dos últimos 365 dias e barras das últimas 16 semanas." width="2000" height="2626" loading="lazy"></picture></div>
+    <p>As horas de cada dia por atividade, os dias seguidos de estudo — a sequência atual e a recorde — e a comparação com as semanas anteriores. No domingo ele abre sozinho.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/rel-semanal-cel-dia.webp" width="1120" height="1490"><img src="img/rel-semanal-dia.webp" alt="Relatório semanal: total de foco e de breaks, horas por dia e atividade, calendário dos últimos 365 dias e barras das últimas 16 semanas." width="2000" height="2336" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/rel-semanal-cel-noite.webp" width="1120" height="1490"><img src="img/rel-semanal-noite.webp" alt="Relatório semanal: total de foco e de breaks, horas por dia e atividade, calendário dos últimos 365 dias e barras das últimas 16 semanas." width="2000" height="2336" loading="lazy"></picture></div>
   </div>
   <h3 class="m-sub">Mensal</h3>
   <div class="bloco">
-    <p>O mesmo relatório com todos os dias do mês. Os dois também mostram o horário mais produtivo, a duração dos blocos de foco, o tempo estimado contra o real e as distrações mais comuns.</p>
-    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/rel-mensal-cel-dia.webp" width="1120" height="2216"><img src="img/rel-mensal-dia.webp" alt="Relatório mensal: total de foco e de breaks e as horas de cada dia de dezembro por atividade." width="2000" height="1934" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/rel-mensal-cel-noite.webp" width="1120" height="2216"><img src="img/rel-mensal-noite.webp" alt="Relatório mensal: total de foco e de breaks e as horas de cada dia de dezembro por atividade." width="2000" height="1934" loading="lazy"></picture></div>
+    <p>O mesmo relatório com todos os dias do mês. Os dois também mostram o horário mais produtivo, a duração dos blocos de foco, o tempo estimado contra o real, as notas de engajamento e energia e as distrações mais comuns, e saem em CSV.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/rel-mensal-cel-dia.webp" width="1120" height="2074"><img src="img/rel-mensal-dia.webp" alt="Relatório mensal: total de foco e de breaks e as horas de cada dia de dezembro por atividade." width="2000" height="1794" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/rel-mensal-cel-noite.webp" width="1120" height="2074"><img src="img/rel-mensal-noite.webp" alt="Relatório mensal: total de foco e de breaks e as horas de cada dia de dezembro por atividade." width="2000" height="1794" loading="lazy"></picture></div>
   </div>
 
   <h2 class="m-cat">Aparência</h2>
@@ -161,6 +178,13 @@ html.dia .ic-sol,html:not(.dia) .ic-lua,html.dia .n,html:not(.dia) .d{display:no
   <div class="bloco">
     <p>As mesmas telas, com botões maiores para o dedo. Os registros ficam no iCloud Drive e aparecem nos dois aparelhos.</p>
     <div class="tela"><img class="d" src="img/ipad-dia.webp" alt="PFAR no iPad durante uma sessão de Economia." width="2000" height="1389" loading="lazy"><img class="n" src="img/ipad-noite.webp" alt="PFAR no iPad durante uma sessão de Economia." width="2000" height="1389" loading="lazy"></div>
+  </div>
+
+  <h2 class="m-cat">Configurações</h2>
+  <h3 class="m-sub">Geral</h3>
+  <div class="bloco">
+    <p>Escolho o que aparece na tela sozinho: a janela ao desbloquear o Mac, a tela cheia sem registro, o fechamento do dia. A contagem regressiva até a tela cheia pode ficar escondida — o número some e a tela cheia dispara igual. Aqui também ficam os minutos da respiração e as atividades-marcador, que registram onde o tempo foi mas não contam como estudo.</p>
+    <div class="tela"><img class="d" src="img/config-dia.webp" alt="Tela de Configurações do PFAR: exportar sessões para o calendário, mostrar contagem regressiva, o que aparece na tela sozinho, minutos de respiração e atividades-marcador." width="2000" height="1380" loading="lazy"><img class="n" src="img/config-noite.webp" alt="Tela de Configurações do PFAR: exportar sessões para o calendário, mostrar contagem regressiva, o que aparece na tela sozinho, minutos de respiração e atividades-marcador." width="2000" height="1380" loading="lazy"></div>
   </div>
 
   <h2 class="m-cat">Também tem</h2>
