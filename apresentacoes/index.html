@@ -12,46 +12,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
-  --fundo:radial-gradient(120% 70% at 50% 118%, rgba(226,144,79,.18) 0%, transparent 55%), linear-gradient(180deg,#1A1828 0%,#241A29 100%);
-  --texto:#F1EADF; --suave:#9A93A8; --destaque:#E2904F; --linha:rgba(241,234,223,.14);
-  --painel:#2B2233; --visor:#14121D; --sombra:0 18px 50px rgba(0,0,0,.45);
+  --fundo:#1C1724; --texto:#cec4b5; --corpo:#F1EADF; --suave:#9A93A8; --destaque:#E2904F; --marca:#4A2F27; --hover:#6f4932;
+  --linha:color-mix(in srgb,var(--texto) 14%,transparent); --visor:#14121D;
 }
 html.dia{
-  --fundo:#FFFFFF;
-  --texto:#1F2A25; --suave:#5F6B66; --destaque:#2FA84A; --linha:#DCE5DF;
-  --painel:#F0FFF7; --visor:#F3F6F4; --sombra:0 14px 40px rgba(31,42,37,.14);
+  --fundo:#f0fff7; --texto:#1F2A24; --corpo:#1F2A24; --suave:#5F6B66; --destaque:#1F5C36; --marca:#A2FFB3; --hover:#D2FFDA;
+  --visor:#F3F6F4;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--fundo);background-attachment:fixed;color:var(--texto);font:400 17px/1.6 Mulish,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;background:var(--fundo);color:var(--corpo);font:400 16px/1.7 Mulish,system-ui,sans-serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit}
-.mono{font-family:"Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+:focus-visible{outline:2px solid var(--destaque);outline-offset:3px}
+.mono{font-size:14px}
 
-/* topo */
-.topo{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,48px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb, var(--visor) 55%, transparent);border-bottom:1px solid var(--linha)}
-.volta{text-decoration:none;color:var(--suave);transition:color .25s}
-.volta:hover,.volta:focus-visible{color:var(--destaque);outline:none}
-.volta b{font-weight:500;color:var(--texto)}
+/* topo: os mesmos botões da página do PFAR */
+.volta{position:absolute;top:24px;left:24px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:22px;border:1px solid color-mix(in srgb,var(--texto) 30%,transparent);color:var(--destaque);font-weight:600;font-size:14px;line-height:1;text-decoration:none;transition:background-color .3s ease,border-color .3s ease}
+.volta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tema{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border-color:color-mix(in srgb,var(--texto) 30%,transparent);background:var(--fundo);color:var(--destaque)}
+.volta:hover,#tema:hover{background:var(--hover);border-color:var(--hover)}
 .redondo{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--linha);background:transparent;cursor:pointer;transition:color .25s,border-color .25s}
-.redondo:hover,.redondo:focus-visible{color:var(--destaque);border-color:var(--destaque);outline:none}
+.redondo:hover,.redondo:focus-visible{color:var(--destaque);border-color:var(--destaque)}
 .redondo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html.dia .ic-sol,html:not(.dia) .ic-lua{display:none}
 
-main{width:min(1180px,100%);margin:0 auto;padding:clamp(28px,6vw,72px) clamp(16px,4vw,48px) 96px}
+main{width:min(50rem,100% - 40px);margin:0 auto;padding:96px 0 48px}
 
 /* apresentação aberta */
-.cab{width:100%;margin:0 auto}
-.aberta.documento .cab{width:min(100%, calc(min(88vh,1100px) * var(--prop)))}
-.cab .mono{color:var(--destaque)}
-h1{font-weight:500;font-size:clamp(28px,4.4vw,48px);line-height:1.15;margin:12px 0 14px;letter-spacing:-.01em}
-.desc{color:var(--suave);font-size:clamp(16px,1.5vw,18px);margin:0 0 clamp(28px,4vw,44px)}
+.cab{padding:1.4rem 1.3rem;margin-bottom:24px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.cab .mono{display:block;padding:0 4px;color:var(--suave)}
+h1{margin:0 0 .6rem;font-family:"Space Mono",monospace;font-weight:700;font-size:26px;line-height:1.4;color:var(--destaque)}
+h1 span{background:linear-gradient(transparent 52%,var(--marca) 52%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.desc{margin:1rem 0 0;padding:0 4px;text-wrap:pretty}
 .desc p{margin:0 0 .9em}
 .desc p:last-child{margin-bottom:0}
 .desc a{color:var(--texto);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--texto) 35%,transparent);text-decoration-thickness:1px;text-underline-offset:4px;transition:color .25s,text-decoration-color .25s}
-.desc a:hover,.desc a:focus-visible{color:var(--destaque);text-decoration-color:var(--destaque);outline:none}
+.desc a:hover,.desc a:focus-visible{color:var(--destaque);text-decoration-color:var(--destaque)}
 
-.visor{position:relative;margin:0 auto;border-radius:0;overflow:hidden;background:var(--visor);box-shadow:var(--sombra);border:1px solid var(--linha)}
+.visor{position:relative;margin:0 auto;border-radius:0;overflow:hidden;background:var(--visor);border:1px solid var(--linha)}
 .visor.slides{width:100%;aspect-ratio:var(--prop)}
 .visor.documento{height:min(88vh,1100px);aspect-ratio:var(--prop);max-width:100%}
 .trilho{display:flex;width:100%;height:100%;scrollbar-width:none;overscroll-behavior:contain}
@@ -72,10 +71,10 @@ h1{font-weight:500;font-size:clamp(28px,4.4vw,48px);line-height:1.15;margin:12px
 @media (hover:none){.seta{display:none}}
 
 .barra{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;flex-wrap:wrap}
-.contador{min-width:92px;text-align:center;color:var(--suave);font-size:13px}
-.contador b{color:var(--texto);font-weight:400}
+.contador{min-width:92px;text-align:center;color:var(--suave);font-family:"Space Mono",monospace;font-size:13px}
+.contador b{color:var(--corpo);font-weight:400}
 .pdf{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--linha);text-decoration:none;color:var(--texto);transition:color .25s,border-color .25s}
-.pdf:hover,.pdf:focus-visible{color:var(--destaque);border-color:var(--destaque);outline:none}
+.pdf:hover,.pdf:focus-visible{color:var(--destaque);border-color:var(--destaque)}
 .pdf svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .redondo.rot90{transform:rotate(90deg)}
 
@@ -84,22 +83,22 @@ h1{font-weight:500;font-size:clamp(28px,4.4vw,48px);line-height:1.15;margin:12px
 .visor:fullscreen .seta{opacity:.6}
 
 /* outras */
-.outras{margin-top:clamp(64px,9vw,112px);padding-top:32px;border-top:1px solid var(--linha)}
-.outras h2{margin:0 0 24px;color:var(--suave);font-weight:400}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(18px,2.4vw,28px)}
-.card{display:block;text-decoration:none;color:var(--texto);border-radius:0;padding:0;background:none;border:none;text-align:left;cursor:pointer}
-.miniatura{aspect-ratio:16/10;border-radius:0;overflow:hidden;background:#fff;border:1px solid var(--linha);box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+.outras{margin-top:48px;padding:1.8rem 1.3rem 0;border-top:1px solid var(--linha)}
+.outras h2{margin:0 0 16px;font-weight:500;font-size:20px;line-height:1.25;letter-spacing:.02em}
+@media (max-width:640px){h1{font-size:clamp(18px,5.2vw,24px)}.outras h2{font-size:17px}}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 16px}
+.card{display:block;text-decoration:none;color:var(--corpo);border-radius:0;padding:0;background:none;border:none;text-align:left;cursor:pointer}
+.miniatura{aspect-ratio:16/10;border-radius:0;overflow:hidden;background:#fff;border:1px solid var(--linha);transition:border-color .3s ease}
 .miniatura img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.card .mono{display:block;color:var(--suave);font-size:11px;margin:14px 0 4px}
-.card .t{font-weight:500;font-size:17px;line-height:1.35;transition:color .25s}
-.card:hover .miniatura,.card:focus-visible .miniatura{transform:translateY(-4px);border-color:var(--destaque);box-shadow:0 14px 34px rgba(0,0,0,.28)}
-.card:hover .t,.card:focus-visible .t{color:var(--destaque)}
-.card:focus-visible{outline:none}
+.card .mono{display:block;color:var(--suave);font-size:13px;margin-top:4px}
+.card .t{display:block;margin-top:10px;font-weight:500;font-size:15px;line-height:1.4;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.55em;text-underline-offset:-.3em;text-decoration-skip-ink:none;transition:text-decoration-color .25s ease}
+.card:hover .t,.card:focus-visible .t{text-decoration-color:var(--hover)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="topo">
-  <a class="volta" href="../"><span aria-hidden="true">← </span><b>André Fagundes Moreno</b></a>
+<header>
+  <a class="volta" href="../" aria-label="Voltar para a capa" title="Voltar para a capa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>voltar</a>
   <button class="redondo" id="tema" aria-label="Trocar tema claro/escuro" title="Trocar tema">
     <svg class="ic-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
     <svg class="ic-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -109,8 +108,8 @@ h1{font-weight:500;font-size:clamp(28px,4.4vw,48px);line-height:1.15;margin:12px
 <main>
   <section class="aberta" id="aberta" aria-live="polite">
     <div class="cab">
+      <h1><span id="titulo"></span></h1>
       <span class="mono" id="meta"></span>
-      <h1 id="titulo"></h1>
       <div class="desc" id="desc"></div>
     </div>
     <div class="visor" id="visor" tabindex="0">
@@ -128,7 +127,7 @@ h1{font-weight:500;font-size:clamp(28px,4.4vw,48px);line-height:1.15;margin:12px
   </section>
 
   <section class="outras">
-    <h2 class="mono">Outras apresentações</h2>
+    <h2>Outras apresentações</h2>
     <div class="grade" id="grade"></div>
   </section>
 </main>
@@ -163,8 +162,8 @@ function abrir(slug, rolar){
   $('grade').innerHTML = AP.filter(o=>o.slug!==a.slug).map(o=>
     `<a class="card" href="#${o.slug}">
        <div class="miniatura"><img src="${o.slug}/capa.jpg" alt="" loading="lazy"${o.formato==='slides'?' style="object-fit:contain;background:#fff"':''}></div>
-       <span class="mono">${esc(rotulo(o))}</span>
        <span class="t">${esc(o.titulo)}</span>
+       <span class="mono">${esc(rotulo(o))}</span>
      </a>`).join('');
   if(rolar) window.scrollTo({top:0,behavior:'smooth'});
 }

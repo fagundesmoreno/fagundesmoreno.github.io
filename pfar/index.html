@@ -42,10 +42,11 @@ img{display:block;width:100%;height:auto}
 html.dia .ic-sol,html:not(.dia) .ic-lua,html.dia .n,html:not(.dia) .d{display:none}
 
 .m-head{padding:1.4rem 1.3rem;border-top:1px solid color-mix(in srgb,var(--texto) 12%,transparent);border-bottom:1px solid color-mix(in srgb,var(--texto) 12%,transparent)}
-.m-nome{margin:0 0 .6rem;font-family:"Space Mono",monospace;font-weight:700;font-size:18px;line-height:1.4;letter-spacing:.04em;color:var(--nome)}
+.m-nome{margin:0 0 .6rem;font-family:"Space Mono",monospace;font-weight:700;font-size:26px;line-height:1.4;letter-spacing:.04em;color:var(--nome)}
 .m-nome span{background:linear-gradient(transparent 52%,var(--marcaNome) 52%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .m-head p{padding:0 4px}
-.m-cat{margin:0;padding:1.8rem 1.3rem .7rem;font-style:italic;font-weight:400;font-size:17px;line-height:1.25;color:var(--categorias)}
+.m-cat{margin:0;padding:1.8rem 1.3rem .7rem;font-weight:500;font-size:20px;line-height:1.25;letter-spacing:.02em;color:var(--corpo)}
+@media (max-width:640px){.m-nome{font-size:clamp(18px,5.2vw,24px)}.m-cat{font-size:17px}}
 .m-sub{position:relative;margin:0;padding:1.15rem 1.3rem .5rem 3.3rem;font-size:15px;line-height:1.25;font-weight:400;font-style:italic;color:var(--categorias)}
 .m-sub::before{content:"";position:absolute;left:28px;top:0;height:calc(1.15rem + .7em);width:13px;border-left:1.5px solid var(--corSetas);border-bottom:1.5px solid var(--corSetas);border-bottom-left-radius:10px}
 .m-cat+.m-sub::before{top:calc(-.6rem + 6px);height:calc(1.75rem + .7em - 6px)}
