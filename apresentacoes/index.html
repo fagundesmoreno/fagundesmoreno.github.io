@@ -12,11 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
-  --fundo:#1C1724; --texto:#cec4b5; --corpo:#F1EADF; --suave:#9A93A8; --destaque:#E2904F; --marca:#4A2F27; --hover:#6f4932;
+  --fundo:#252221; --texto:#D5CFBF; --corpo:#F0ECE2; --suave:#A9A79F; --destaque:#C99B9A; --titulo:#EAE3D2; --marca:#6E4845; --hover:#5D3F3D;
   --linha:color-mix(in srgb,var(--texto) 14%,transparent); --visor:#14121D;
 }
 html.dia{
-  --fundo:#f0fff7; --texto:#1F2A24; --corpo:#1F2A24; --suave:#5F6B66; --destaque:#1F5C36; --marca:#A2FFB3; --hover:#D2FFDA;
+  --fundo:#f0fff7; --texto:#1F2A24; --corpo:#1F2A24; --suave:#5F6B66; --destaque:#1F5C36; --titulo:#1F5C36; --marca:#A2FFB3; --hover:#D2FFDA;
   --visor:#F3F6F4;
 }
 *{box-sizing:border-box}
@@ -42,7 +42,7 @@ main{width:min(50rem,100% - 40px);margin:0 auto;padding:96px 0 48px}
 /* apresentação aberta */
 .cab{padding:1.4rem 1.3rem;margin-bottom:24px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 .cab .mono{display:block;padding:0 4px;color:var(--suave)}
-h1{margin:0 0 .6rem;font-family:"Space Mono",monospace;font-weight:700;font-size:26px;line-height:1.4;color:var(--destaque)}
+h1{margin:0 0 .6rem;font-family:"Space Mono",monospace;font-weight:700;font-size:26px;line-height:1.4;color:var(--titulo)}
 h1 span{background:linear-gradient(transparent 52%,var(--marca) 52%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .desc{margin:1rem 0 0;padding:0 4px;text-wrap:pretty}
 .desc p{margin:0 0 .9em}
@@ -59,7 +59,7 @@ h1 span{background:linear-gradient(transparent 52%,var(--marca) 52%);padding:0 4
 .documento .trilho{flex-direction:column;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory}
 .pg{flex:0 0 100%;width:100%;height:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;background:#fff}
 .pg img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
-.seta{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:rgba(20,18,29,.55);color:#F1EADF;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s,background .25s}
+.seta{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:rgba(27,25,24,.55);color:#F0ECE2;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s,background .25s}
 .seta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .seta:hover{background:var(--destaque)}
 .visor:hover .seta,.seta:focus-visible{opacity:1}
