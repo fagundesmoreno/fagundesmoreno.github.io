@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try{if(localStorage.getItem('tema')==='dia')document.documentElement.classList.add('dia')}catch(e){}</script>
 <title>PFAR • Plan. Focus. Analyze. Repeat. — André Fagundes Moreno</title>
-<meta name="description" content="PFAR (Plan. Focus. Analyze. Repeat.) é um app de Mac e iPad para planejar a semana, cronometrar o estudo e comparar o plano com o que foi feito.">
+<meta name="description" content="PFAR (Plan. Focus. Analyze. Repeat.) é um app de Mac e iPad para planejar a semana, cronometrar blocos de deep work e comparar o planejamento com a execução.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PFAR • Plan. Focus. Analyze. Repeat.">
-<meta property="og:description" content="PFAR (Plan. Focus. Analyze. Repeat.) é um app de Mac e iPad para planejar a semana, cronometrar o estudo e comparar o plano com o que foi feito.">
+<meta property="og:description" content="PFAR (Plan. Focus. Analyze. Repeat.) é um app de Mac e iPad para planejar a semana, cronometrar blocos de deep work e comparar o planejamento com a execução.">
 <meta property="og:url" content="https://fagundesmoreno.github.io/pfar/">
 <meta property="og:image" content="https://fagundesmoreno.github.io/pfar/img/pfar.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PFAR", "alternateName": "PFAR • Plan. Focus. Analyze. Repeat.", "url": "https://fagundesmoreno.github.io/pfar/", "description": "PFAR (Plan. Focus. Analyze. Repeat.) é um app de Mac e iPad para planejar a semana, cronometrar o estudo e comparar o plano com o que foi feito.", "applicationCategory": "EducationalApplication", "operatingSystem": "macOS, iPadOS", "inLanguage": "pt-BR", "featureList": ["Preparar a sessão com intenção, subgrupo, checklist e tempo esperado", "Cronometrar o foco e registrar distrações, notas, breaks e pausas durante a sessão", "Plano se… então… para quando travar no meio da sessão", "Balão de respiração guiada sem interromper a sessão", "Respirar antes de começar, em tela cheia, sem virar sessão", "Tela cheia cobrando registro depois de um tempo sem nada anotado", "Cobrança do Slacking Off, que fecha a aba ou o app da distração ao encerrar", "Acerto de contas do dia: plano, tarefas do calendário e frequência cardíaca", "Rotina com a semana planejada e a semana real", "Relatórios semanal e mensal do tempo de estudo", "Spacing: reconhece o assunto revisado e marca a próxima data no calendário", "Aviso de quanto as sessões costumam levar em relação ao previsto", "Registro automático das revisões do Anki e do tempo em redes sociais", "Cores por matéria e por atividade", "Sono e treinos do Apple Health", "Tarefas do Things e do Calendário"], "image": "https://fagundesmoreno.github.io/pfar/img/pfar.jpg", "screenshot": ["https://fagundesmoreno.github.io/pfar/img/sessao-dia.webp", "https://fagundesmoreno.github.io/pfar/img/semana-dia.webp", "https://fagundesmoreno.github.io/pfar/img/rel-semanal-dia.webp", "https://fagundesmoreno.github.io/pfar/img/acerto-dia.webp"], "author": {"@type": "Person", "name": "André Fagundes Moreno", "url": "https://fagundesmoreno.github.io/"}}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PFAR", "alternateName": "PFAR • Plan. Focus. Analyze. Repeat.", "url": "https://fagundesmoreno.github.io/pfar/", "description": "PFAR (Plan. Focus. Analyze. Repeat.) é um app de Mac e iPad para planejar a semana, cronometrar blocos de deep work e comparar o planejamento com a execução.", "applicationCategory": "EducationalApplication", "operatingSystem": "macOS, iPadOS", "inLanguage": "pt-BR", "featureList": ["Preparar a sessão com intenção, subgrupo, checklist e tempo esperado", "Cronometrar o foco e registrar distrações, notas, breaks e pausas durante a sessão", "Plano se… então… para quando travar no meio da sessão", "Balão de respiração guiada sem interromper a sessão", "Respirar antes de começar, em tela cheia, sem virar sessão", "Tela cheia cobrando registro depois de um tempo sem nada anotado", "Cobrança do Slacking Off, que fecha a aba ou o app da distração ao encerrar", "Acerto de contas do dia: plano, tarefas do calendário e frequência cardíaca", "Rotina com a semana planejada e a semana real", "Relatórios semanal e mensal do tempo de estudo", "Spacing: reconhece o assunto revisado e marca a próxima data no calendário", "Aviso de quanto as sessões costumam levar em relação ao previsto", "Registro automático das revisões do Anki e do tempo em redes sociais", "Cores por matéria e por atividade", "Sono, treinos, frequência cardíaca e HRV do Apple Health", "Tarefas do Things e do Calendário"], "image": "https://fagundesmoreno.github.io/pfar/img/pfar.jpg", "screenshot": ["https://fagundesmoreno.github.io/pfar/img/sessao-dia.webp", "https://fagundesmoreno.github.io/pfar/img/semana-dia.webp", "https://fagundesmoreno.github.io/pfar/img/rel-semanal-dia.webp", "https://fagundesmoreno.github.io/pfar/img/acerto-dia.webp"], "author": {"@type": "Person", "name": "André Fagundes Moreno", "url": "https://fagundesmoreno.github.io/"}}
 </script>
 <link rel="canonical" href="https://fagundesmoreno.github.io/pfar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,31 +80,31 @@ html.dia .ic-sol,html:not(.dia) .ic-lua,html.dia .n,html:not(.dia) .d{display:no
 <main>
   <header class="m-head">
     <h1 class="m-nome"><span>PFAR • Plan. Focus. Analyze. Repeat.</span></h1>
-    <p>O PFAR é um aplicativo de Mac e iPad para planejar a semana, cronometrar o estudo e comparar o plano com o que foi feito. Ele registra cada sessão com foco, breaks, notas e distrações, faz o acerto de contas do dia, cobra registro em tela cheia quando o tempo passa sem nada anotado, gera relatórios semanal e mensal e traz o sono e os treinos do Apple Health. As revisões do Anki e o tempo nas redes sociais viram sessão sem eu registrar nada.</p>
+    <p>O PFAR é um aplicativo de Mac e iPad para planejar a semana, cronometrar blocos de deep work e comparar o planejamento com a execução. Ele registra cada sessão de deep work, sendo possível inserir breaks, notas e distrações. Ao final do dia há uma página de reflexão chamada acerto de contas. O app também cobra registro em tela cheia quando o tempo passa sem nada anotado, gera relatórios semanalmente e mensalmente que facilitam as análises qualitativas e quantitativas. O PFAR tem integrações automáticas que incluem revisões do Anki, Duolingo, tempo nas redes sociais, para além de dados de sono, sessões de treino, e monitoramento da frequência cardíaca e HRV via Apple Health.</p>
   </header>
 
   <h2 class="m-cat">Sessão</h2>
   <h3 class="m-sub m-tr">Antes</h3>
   <div class="bloco m-tr">
-    <p>Escolho a atividade, escrevo a intenção, marco o que já preparei e digo quanto tempo acho que vai levar.</p>
+    <p>Antes de cada sessão de deep work, o app pede a atividade, a intenção, a lista do que já foi preparado e o tempo esperado.</p>
     <div class="tela pequena"><img class="d" src="img/iniciar-peq-dia.webp?v=f394e485" alt="Tela Preparar a sessão, com intenção, subgrupo, lista de preparação, tempo esperado de 50 minutos com o aviso de que as sessões costumam levar 1,3 vez o previsto, e os spacings do dia." width="600" height="1820"><img class="n" src="img/iniciar-peq-noite.webp?v=cb312c68" alt="Tela Preparar a sessão, com intenção, subgrupo, lista de preparação, tempo esperado de 50 minutos com o aviso de que as sessões costumam levar 1,3 vez o previsto, e os spacings do dia." width="600" height="1820"></div>
     <ul class="m-ul registros">
-      <li><b>Quanto costuma levar</b>Embaixo do tempo esperado, o PFAR compara o que eu previ com o que levou de verdade nas últimas sessões daquela atividade: “costumam levar 1,3x o que você prevê”.</li>
-      <li><b>Se… então…</b>No fim da tela, o plano para quando eu travar: escrevo o que pode acontecer e o que eu faço quando acontecer. Fica guardado junto com a sessão.</li>
-      <li><b>Respirar antes</b>Dois minutos em tela cheia, antes de começar. Não vira sessão nem entra no tempo de estudo: quando acaba eu volto para esta tela, com tudo o que já estava escrito.</li>
+      <li><b>Quanto costuma levar</b>Embaixo do tempo esperado, o app compara o tempo previsto com o tempo real das últimas sessões daquela atividade: “costumam levar 1,3x o que você prevê”.</li>
+      <li><b>Se… então…</b>No fim da tela há um plano para quando a sessão travar, sendo possível escrever o que pode acontecer e o que fazer quando acontecer. O plano fica guardado junto com a sessão.</li>
+      <li><b>Respirar antes</b>São dois minutos de respiração guiada em tela cheia, antes de começar. Eles não viram sessão nem entram no tempo de estudo: ao final, o app volta para a tela de preparação, com tudo o que já estava escrito.</li>
     </ul>
     <div class="tela"><img src="img/respirar-antes.webp?v=03194cee" alt="Tela cheia preta com um círculo azul, a instrução de expirar longo pela boca, o tempo que falta e a explicação do suspiro cíclico." width="2000" height="1176" loading="lazy"></div>
   </div>
   <h3 class="m-sub m-tr">Durante</h3>
   <div class="bloco m-tr">
-    <p>O relógio corre e o que eu registro no meio da sessão fica anotado com o horário.</p>
+    <p>O app cronometra o bloco de deep work, e tudo o que é registrado no meio da sessão fica anotado com o horário.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/sessao-cel-dia.webp?v=6fab575b" width="960" height="940"><img src="img/sessao-dia.webp?v=1648f43e" alt="Janela do PFAR durante uma sessão de Matemática: relógio em 32 minutos, intenção da sessão, uma nota e uma distração anotadas." width="2000" height="1380" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/sessao-cel-noite.webp?v=6d7452a7" width="960" height="940"><img src="img/sessao-noite.webp?v=88f42b7c" alt="Janela do PFAR durante uma sessão de Matemática: relógio em 32 minutos, intenção da sessão, uma nota e uma distração anotadas." width="2000" height="1380" loading="lazy"></picture></div>
     <ul class="m-ul registros">
-      <li><b>Distração</b>Toco numa da lista ou descrevo outra. O relógio continua.</li>
-      <li><b>Nota</b>Escrevo uma ideia para não perder. O relógio também continua.</li>
-      <li><b>Respirar</b>Um balão no canto da tela guia a respiração, sem bloquear o que estou fazendo.</li>
-      <li><b>Break</b>Cobre a tela inteira e conta separado do foco.</li>
-      <li><b>Pausa</b>Para o relógio. Não conta como foco nem como break.</li>
+      <li><b>Distração</b>É possível escolher uma da lista ou descrever outra. O cronômetro continua.</li>
+      <li><b>Nota</b>Guarda uma ideia que surge no meio da sessão. O cronômetro também continua.</li>
+      <li><b>Respirar</b>Um balão no canto da tela guia a respiração, sem interromper a sessão.</li>
+      <li><b>Break</b>Cobre a tela inteira e é contado separadamente do foco.</li>
+      <li><b>Pausa</b>Para o cronômetro. Não conta como foco nem como break.</li>
     </ul>
     <div class="par">
       <div class="tela pequena"><img class="d" src="img/distracao-dia.webp?v=246a499b" alt="Tela Distração, com celular, redes sociais, barulho, conversa e outras opções para tocar." width="600" height="674" loading="lazy"><img class="n" src="img/distracao-noite.webp?v=7f9ac778" alt="Tela Distração, com celular, redes sociais, barulho, conversa e outras opções para tocar." width="600" height="674" loading="lazy"></div>
@@ -113,113 +113,113 @@ html.dia .ic-sol,html:not(.dia) .ic-lua,html.dia .n,html:not(.dia) .d{display:no
   </div>
   <h3 class="m-sub m-tr">Barra pequena</h3>
   <div class="bloco m-tr">
-    <p>A janela pode virar uma barra que fica por cima das outras. Embaixo do nome e do tempo ficam os botões de break, pausa, nota, distração, respirar e fim.</p>
+    <p>Durante a sessão, a janela pode virar uma barra que fica por cima das outras, com o nome da atividade, o tempo e os botões de break, pausa, nota, distração, respirar e fim.</p>
     <div class="tela pequena"><img class="d" src="img/mini-dia.webp?v=d19c3ee5" alt="Barra pequena do PFAR com a atividade Matemática, o tempo da sessão e a linha de botões." width="600" height="168" loading="lazy"><img class="n" src="img/mini-noite.webp?v=e084eb4d" alt="Barra pequena do PFAR com a atividade Matemática, o tempo da sessão e a linha de botões." width="600" height="168" loading="lazy"></div>
   </div>
   <h3 class="m-sub">Depois</h3>
   <div class="bloco">
-    <p>O PFAR mostra o tempo real ao lado do esperado. Dou notas de 1 a 5 para a sessão e deixo o próximo passo escrito. Se ela encerrou cedo demais, continuo de onde parei, contando ou não o tempo parado; se não valeu, excluo. Ao salvar, aparece por alguns segundos o que a sessão comprou: os minutos, os dias seguidos de estudo e o acumulado da semana. Em seguida, na janela grande, a Semana real abre com a sessão já no lugar.</p>
+    <p>O app mostra o tempo real ao lado do esperado, sendo possível dar notas de 1 a 5 para a sessão e escrever os próximos passos. Uma sessão encerrada cedo demais pode ser continuada, contando ou não o tempo parado, e uma sessão que não valeu pode ser excluída. Ao salvar, o app mostra por alguns segundos os minutos da sessão, os dias seguidos de estudo e o acumulado da semana. Em seguida, na janela grande, a Semana real abre com a sessão já registrada na grade.</p>
     <div class="tela pequena"><img class="d" src="img/fim-peq-dia.webp?v=ebd56727" alt="Tela Sessão concluída, com tempo de foco, o botão Continuar sessão, o que eu fiz, os assuntos de spacing, notas de 1 a 5 e próximos passos." width="600" height="1700" loading="lazy"><img class="n" src="img/fim-peq-noite.webp?v=22927474" alt="Tela Sessão concluída, com tempo de foco, o botão Continuar sessão, o que eu fiz, os assuntos de spacing, notas de 1 a 5 e próximos passos." width="600" height="1700" loading="lazy"></div>
   </div>
 
   <h2 class="m-cat">Spacing</h2>
   <h3 class="m-sub m-tr">No fim da sessão</h3>
   <div class="bloco m-tr">
-    <p>O PFAR lê o que eu escrevi em “O que eu fiz”, reconhece qual assunto eu revisei e calcula a data da próxima vez. Depois do primeiro spacing ele pergunta como foi: 24 horas se foi difícil, 48 se foi fácil, ou outra data. Os seguintes vêm em 7, 15, 30 e 60 dias, e daí o intervalo dobra. Nada muda no calendário sem o meu “Sim”.</p>
+    <p>O app lê o campo “O que eu fiz”, reconhece qual assunto foi revisado e calcula a data da próxima revisão. Depois do primeiro spacing, ele pergunta como foi: a próxima revisão fica para 24 horas se foi difícil, 48 horas se foi fácil, ou outra data. As seguintes são marcadas em 7, 15, 30 e 60 dias, e a partir daí o intervalo dobra. O calendário só é alterado depois da confirmação no botão “Sim”.</p>
     <div class="tela pequena"><img class="d" src="img/spacing-peq-dia.webp?v=6d3ba754" alt="Quadro Spacing: Regra da cadeia, primeiro spacing, fácil em 48 horas, próximo em 20 de dezembro, e a pergunta se coloca no calendário." width="600" height="716" loading="lazy"><img class="n" src="img/spacing-peq-noite.webp?v=4eb8a5d3" alt="Quadro Spacing: Regra da cadeia, primeiro spacing, fácil em 48 horas, próximo em 20 de dezembro, e a pergunta se coloca no calendário." width="600" height="716" loading="lazy"></div>
   </div>
   <h3 class="m-sub">Revisões</h3>
   <div class="bloco">
-    <p>A lista do que é para hoje, do que atrasou e do que vem depois. Cada assunto é um evento do meu calendário, que muda de data quando eu faço a revisão, e o histórico fica nas notas dele. “Esqueci” recomeça a contagem.</p>
+    <p>Há uma página com as revisões de hoje, as atrasadas e as próximas. Cada assunto é um evento do calendário, que muda de data quando a revisão é feita, e o histórico fica nas notas do evento. O botão “Esqueci” recomeça a contagem dos intervalos.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/revisoes-cel-dia.webp?v=c0a92d58" width="960" height="1360"><img src="img/revisoes-dia.webp?v=a559305b" alt="Tela Revisões, com dois assuntos para hoje, um atrasado e três próximos, cada um com os botões Fiz, Esqueci e Encerrar." width="2000" height="1400" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/revisoes-cel-noite.webp?v=f7bd4bf2" width="960" height="1360"><img src="img/revisoes-noite.webp?v=aaab3b46" alt="Tela Revisões, com dois assuntos para hoje, um atrasado e três próximos, cada um com os botões Fiz, Esqueci e Encerrar." width="2000" height="1400" loading="lazy"></picture></div>
   </div>
 
   <h2 class="m-cat">Tela cheia</h2>
   <h3 class="m-sub m-tr">Sem registro</h3>
   <div class="bloco m-tr">
-    <p>Passado um tempo sem nada registrado, o PFAR toma a tela inteira e diz há quantos minutos está assim. Dá para registrar na hora, dizer que estou em Slacking Off, ou dispensar — o Dispensar só destrava quando a contagem ao lado dele chega a zero.</p>
+    <p>Quando o tempo passa sem nada anotado, o app cobra registro em tela cheia e mostra há quantos minutos não há registro. É possível registrar na hora, marcar Slacking Off ou dispensar, mas o botão Dispensar só é liberado quando a contagem ao lado dele chega a zero.</p>
     <div class="tela"><img class="d" src="img/cobranca-dia.webp?v=fadd6cf5" alt="Tela cheia com o texto Sem registro há 23 min, a hora da última sessão e os botões Registrar agora, Slacking Off e Dispensar com uma contagem." width="2000" height="1040" loading="lazy"><img class="n" src="img/cobranca-noite.webp?v=8ab0522a" alt="Tela cheia com o texto Sem registro há 23 min, a hora da última sessão e os botões Registrar agora, Slacking Off e Dispensar com uma contagem." width="2000" height="1040" loading="lazy"></div>
   </div>
   <h3 class="m-sub">Slacking Off</h3>
   <div class="bloco">
-    <p>Dentro do Slacking Off a tela volta de tempos em tempos e diz há quanto tempo eu estou nele. Para continuar eu tenho que digitar quantos minutos, e a espera do botão cresce a cada vez que eu adio. O checkbox fecha junto o que estava na frente: só a aba, no Safari e no Chrome, ou o app inteiro, nos outros casos. Marcado, encerrar deixa de ter espera.</p>
+    <p>Durante o Slacking Off, a tela cheia volta de tempos em tempos e mostra há quanto tempo ele dura. Para continuar, é preciso digitar quantos minutos, e a espera do botão aumenta a cada adiamento. Ao encerrar, o checkbox permite fechar também a distração que estava na frente: só a aba, no Safari e no Chrome, ou o app inteiro, nos outros casos. Com o checkbox marcado, o botão de encerrar não tem espera.</p>
     <div class="tela"><img class="d" src="img/slacking-dia.webp?v=e9b326c6" alt="Tela cheia com o texto Ainda em Slacking Off?, campo de minutos, o checkbox Fechar a aba YouTube do Safari, o botão Encerrar agora sem espera e o botão Continuar por ainda travado." width="2000" height="1040" loading="lazy"><img class="n" src="img/slacking-noite.webp?v=4a71b99f" alt="Tela cheia com o texto Ainda em Slacking Off?, campo de minutos, o checkbox Fechar a aba YouTube do Safari, o botão Encerrar agora sem espera e o botão Continuar por ainda travado." width="2000" height="1040" loading="lazy"></div>
   </div>
 
   <h2 class="m-cat">Registro automático</h2>
   <ul class="m-ul">
-    <li><b>Anki</b>As revisões do Anki viram sessão sozinhas, com o número de revisões e os baralhos, mesmo quando eu reviso em outro aparelho e o Anki está fechado no Mac.</li>
-    <li><b>Redes sociais</b>O tempo em Instagram, WhatsApp, LinkedIn, YouTube e outras redes, no Mac, no iPad e no iPhone, entra na semana com o nome do app e conta como Slacking Off. Uso de menos de dois minutos não entra.</li>
-    <li><b>Duolingo</b>Também entra sozinho, como atividade própria.</li>
+    <li><b>Anki</b>As revisões do Anki são registradas automaticamente como sessão, com o número de revisões e os baralhos, mesmo quando são feitas em outro aparelho e o Anki está fechado no Mac.</li>
+    <li><b>Redes sociais</b>O tempo em Instagram, WhatsApp, LinkedIn, YouTube e outras redes, no Mac, no iPad e no iPhone, é registrado na semana com o nome da rede e conta como Slacking Off. Usos de menos de dois minutos não são registrados.</li>
+    <li><b>Duolingo</b>O tempo no Duolingo também é registrado automaticamente, como atividade própria.</li>
   </ul>
 
   <h2 class="m-cat">Dia</h2>
   <h3 class="m-sub">Acerto de contas</h3>
   <div class="bloco">
-    <p>No fim do dia, o plano ao lado do que foi feito, as tarefas do calendário e a frequência cardíaca no estudo e na aula. Depois respondo o que faltou, se estou satisfeito e o que gostaria de não ter feito. Depois das 18h ele abre sozinho quando desbloqueio o Mac.</p>
+    <p>Ao final do dia, a página de reflexão compara o planejamento com a execução e mostra as tarefas do calendário e a frequência cardíaca no estudo e na aula. Em seguida, há perguntas sobre o que faltou, a satisfação com o dia e o que seria melhor não ter feito. Depois das 18h, a página abre automaticamente quando o Mac é desbloqueado.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/acerto-cel-dia.webp?v=56d98793" width="600" height="1418"><img src="img/acerto-dia.webp?v=f8adab51" alt="Acerto de contas: blocos do plano feitos e não feitos, tarefas do dia, frequência cardíaca e as perguntas de fim de dia respondidas." width="2000" height="1360" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/acerto-cel-noite.webp?v=5050d766" width="600" height="1418"><img src="img/acerto-noite.webp?v=9e55c8b6" alt="Acerto de contas: blocos do plano feitos e não feitos, tarefas do dia, frequência cardíaca e as perguntas de fim de dia respondidas." width="2000" height="1360" loading="lazy"></picture></div>
   </div>
 
   <h2 class="m-cat">Semana</h2>
   <h3 class="m-sub m-tr">Planejada</h3>
   <div class="bloco m-tr">
-    <p>Na Rotina, cada bloco tem dia, hora e duração. Dá para ter rotinas diferentes para dias com aula, dias sem aula e fim de semana, e criar outras. Em cima ficam as metas da semana — horas de estudo, iniciação científica, treinos e sono — junto com o número de conflitos e de alertas da grade. As de estudo e de iniciação científica saem dos próprios blocos: a meta é o que eu planejei. O botão “Sem esforço” esconde almoço, ônibus e o que mais não pede esforço.</p>
+    <p>O planejamento da semana é feito em blocos, cada um com dia, hora e duração. É possível ter rotinas diferentes para dias com aula, dias sem aula e fim de semana, e criar outras. No topo ficam as metas de estudo, iniciação científica, treinos e sono, além do número de conflitos e de alertas da grade. As metas de estudo e de iniciação científica são calculadas a partir dos blocos planejados. O botão “Sem esforço” esconde almoço, ônibus e outros blocos que não exigem esforço.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/planejar-cel-dia.webp?v=d55b4507" width="1240" height="1550"><img src="img/planejar-dia.webp?v=152ae5ef" alt="Grade da semana planejada, com aulas, estudo, almoço, academia e Anki de segunda a sexta." width="2000" height="1400" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/planejar-cel-noite.webp?v=cb3d04ab" width="1240" height="1550"><img src="img/planejar-noite.webp?v=3ae771d6" alt="Grade da semana planejada, com aulas, estudo, almoço, academia e Anki de segunda a sexta." width="2000" height="1400" loading="lazy"></picture></div>
   </div>
   <h3 class="m-sub m-tr">Cores</h3>
   <div class="bloco m-tr">
-    <p>Cada matéria e cada atividade tem a sua cor, que vale em todos os blocos e sessões com aquele nome. Dá para usar as da paleta ou montar outras e deixar guardadas.</p>
+    <p>Cada matéria e cada atividade tem uma cor, que vale em todos os blocos e sessões com aquele nome. É possível usar as cores da paleta ou criar outras e deixá-las guardadas.</p>
     <div class="tela"><img class="d" src="img/cores-dia.webp?v=ab7df618" alt="Janela Cores, com uma cor para cada matéria do plano e para cada atividade." width="1216" height="1086" loading="lazy"><img class="n" src="img/cores-noite.webp?v=4ed8b023" alt="Janela Cores, com uma cor para cada matéria do plano e para cada atividade." width="1216" height="1086" loading="lazy"></div>
   </div>
   <h3 class="m-sub m-tr">Real</h3>
   <div class="bloco m-tr">
-    <p>A mesma grade com o que foi feito: as sessões registradas, e os treinos e o sono do Apple Health. Em cima, a adesão por categoria — quanto do que estava planejado foi mesmo feito — e o volume da semana contra a meta. Dá para andar de uma semana para a outra, e cada dia diz qual rotina valeu nele.</p>
-    <div class="tela"><img class="d" src="img/adesao-dia.webp?v=04271c52" alt="Semana real: porcentagem cumprida por categoria e volume de estudo, iniciação científica, treinos e sono contra a meta." width="1560" height="704" loading="lazy"><img class="n" src="img/adesao-noite.webp?v=40bca43f" alt="Semana real: porcentagem cumprida por categoria e volume de estudo, iniciação científica, treinos e sono contra a meta." width="1560" height="704" loading="lazy"></div>
-    <p style="margin-top:22px">Na grade, os breaks aparecem como o espaço em branco dentro da sessão, com os minutos escritos.</p>
+    <p>A Semana real mostra a execução na mesma grade: as sessões registradas, os treinos e o sono do Apple Health. No topo ficam a adesão por categoria, que compara o planejamento com a execução, e o volume da semana em relação à meta. É possível navegar entre as semanas, e cada dia indica qual rotina foi usada.</p>
+    <div class="tela"><img class="d" src="img/adesao-dia.webp?v=04271c52" alt="Semana real: porcentagem cumprida por categoria e volume de estudo, iniciação científica, treinos e sono em relação à meta." width="1560" height="704" loading="lazy"><img class="n" src="img/adesao-noite.webp?v=40bca43f" alt="Semana real: porcentagem cumprida por categoria e volume de estudo, iniciação científica, treinos e sono em relação à meta." width="1560" height="704" loading="lazy"></div>
+    <p style="margin-top:22px">Na grade, os breaks aparecem como um espaço em branco dentro da sessão, com a duração em minutos.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/semana-cel-dia.webp?v=18eb38e3" width="1240" height="2260"><img src="img/semana-dia.webp?v=2a58eb31" alt="Grade da Semana real das 10h às 17h, com as sessões de cada dia, os breaks, a academia, o Anki e o tempo em redes sociais." width="2000" height="2240" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/semana-cel-noite.webp?v=51ad93bd" width="1240" height="2260"><img src="img/semana-noite.webp?v=0fcdaaee" alt="Grade da Semana real das 10h às 17h, com as sessões de cada dia, os breaks, a academia, o Anki e o tempo em redes sociais." width="2000" height="2240" loading="lazy"></picture></div>
   </div>
   <h3 class="m-sub">O que foi feito e onde encaixa</h3>
   <div class="bloco">
-    <p>Um dia por vez: de um lado o que eu fiz, do outro o plano do dia. Cada coisa feita tem um botão que diz em qual bloco do plano ela encaixa. Quando o app não sabe, ele sugere um bloco, e eu aceito ou escolho outro. Em cima, cada dia mostra quantos blocos foram feitos e quantos itens falta encaixar.</p>
-    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/lista-cel-dia.webp?v=7e593d96" width="1120" height="1720"><img src="img/lista-dia.webp?v=86b09b41" alt="Quarta-feira em duas colunas: o que eu fiz, com o bloco em que cada item encaixa, e o plano do dia com o que foi feito marcado." width="2000" height="1400" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/lista-cel-noite.webp?v=37479d08" width="1120" height="1720"><img src="img/lista-noite.webp?v=e5894e14" alt="Quarta-feira em duas colunas: o que eu fiz, com o bloco em que cada item encaixa, e o plano do dia com o que foi feito marcado." width="2000" height="1400" loading="lazy"></picture></div>
+    <p>Um dia por vez, o app mostra a execução de um lado e o planejamento do outro. Cada atividade feita tem um botão que indica em qual bloco do planejamento ela se encaixa. Quando não há certeza, o app sugere um bloco, sendo possível aceitar ou escolher outro. No topo, cada dia mostra quantos blocos foram feitos e quantos itens ainda precisam ser encaixados.</p>
+    <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/lista-cel-dia.webp?v=7e593d96" width="1120" height="1720"><img src="img/lista-dia.webp?v=86b09b41" alt="Quarta-feira em duas colunas: o que foi feito, com o bloco em que cada item encaixa, e o plano do dia com o que foi feito marcado." width="2000" height="1400" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/lista-cel-noite.webp?v=37479d08" width="1120" height="1720"><img src="img/lista-noite.webp?v=e5894e14" alt="Quarta-feira em duas colunas: o que foi feito, com o bloco em que cada item encaixa, e o plano do dia com o que foi feito marcado." width="2000" height="1400" loading="lazy"></picture></div>
   </div>
 
 <h2 class="m-cat">Relatórios</h2>
   <h3 class="m-sub m-tr">Semanal</h3>
   <div class="bloco m-tr">
-    <p>As horas de cada dia por atividade, os dias seguidos de estudo — a sequência atual e a recorde — e a comparação com as semanas anteriores. No domingo ele abre sozinho.</p>
+    <p>O relatório semanal mostra as horas de cada dia por atividade, a sequência atual e a sequência recorde de dias de estudo e a comparação com as semanas anteriores. No domingo, ele abre automaticamente.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/rel-semanal-cel-dia.webp?v=93493a23" width="1120" height="1490"><img src="img/rel-semanal-dia.webp?v=24c638e2" alt="Relatório semanal: total de foco e de breaks, horas por dia e atividade, calendário dos últimos 365 dias e barras das últimas 16 semanas." width="2000" height="2336" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/rel-semanal-cel-noite.webp?v=f1b48b6e" width="1120" height="1490"><img src="img/rel-semanal-noite.webp?v=d220d69a" alt="Relatório semanal: total de foco e de breaks, horas por dia e atividade, calendário dos últimos 365 dias e barras das últimas 16 semanas." width="2000" height="2336" loading="lazy"></picture></div>
   </div>
   <h3 class="m-sub">Mensal</h3>
   <div class="bloco">
-    <p>O mesmo relatório com todos os dias do mês. Os dois também mostram o horário mais produtivo, a duração dos blocos de foco, o tempo estimado contra o real, as notas de engajamento e energia e as distrações mais comuns, e saem em CSV.</p>
+    <p>O relatório mensal faz a mesma análise com todos os dias do mês. Os dois relatórios também mostram o horário mais produtivo, a duração dos blocos de foco, a comparação do tempo estimado com o tempo real, as notas de engajamento e energia e as distrações mais comuns, e podem ser exportados em CSV.</p>
     <div class="tela"><picture class="d"><source media="(max-width:760px)" srcset="img/rel-mensal-cel-dia.webp?v=73bd3584" width="1120" height="2074"><img src="img/rel-mensal-dia.webp?v=f187776d" alt="Relatório mensal: total de foco e de breaks e as horas de cada dia de dezembro por atividade." width="2000" height="1794" loading="lazy"></picture><picture class="n"><source media="(max-width:760px)" srcset="img/rel-mensal-cel-noite.webp?v=a7bc5faa" width="1120" height="2074"><img src="img/rel-mensal-noite.webp?v=6db8974c" alt="Relatório mensal: total de foco e de breaks e as horas de cada dia de dezembro por atividade." width="2000" height="1794" loading="lazy"></picture></div>
   </div>
 
   <h2 class="m-cat">Aparência</h2>
   <h3 class="m-sub m-tr">Modo claro e modo escuro</h3>
   <div class="bloco m-tr">
-    <p>O PFAR fica claro das 7h às 18h e escuro no resto do dia. O botão no canto desta página troca o tema do site e o das telas.</p>
+    <p>O app fica no modo claro das 7h às 18h e no modo escuro no resto do dia. O botão no canto desta página troca o tema do site e o das telas.</p>
     <div class="tela"><picture><source media="(max-width:760px)" srcset="img/claro-escuro-cel.webp?v=e564e4a4" width="1240" height="1550"><img src="img/claro-escuro.webp?v=e9e5e81a" alt="A mesma tela da Rotina dividida ao meio: à esquerda no modo claro, à direita no modo escuro." width="2000" height="1400" loading="lazy"></picture></div>
   </div>
   <h3 class="m-sub">iPad</h3>
   <div class="bloco">
-    <p>As mesmas telas, com botões maiores para o dedo. Os registros ficam no iCloud Drive e aparecem nos dois aparelhos.</p>
+    <p>O app tem as mesmas telas no iPad, com botões maiores para o toque. Os registros ficam no iCloud Drive e aparecem nos dois aparelhos.</p>
     <div class="tela"><img class="d" src="img/ipad-dia.webp?v=812657d7" alt="PFAR no iPad durante uma sessão de Economia." width="2000" height="1389" loading="lazy"><img class="n" src="img/ipad-noite.webp?v=b69a9699" alt="PFAR no iPad durante uma sessão de Economia." width="2000" height="1389" loading="lazy"></div>
   </div>
 
   <h2 class="m-cat">Configurações</h2>
   <h3 class="m-sub">Geral</h3>
   <div class="bloco">
-    <p>Escolho o que aparece na tela sozinho: a janela ao desbloquear o Mac, a tela cheia sem registro, o fechamento do dia. A contagem regressiva até a tela cheia pode ficar escondida — o número some e a tela cheia dispara igual. Aqui também ficam os minutos da respiração e as atividades-marcador, que registram onde o tempo foi mas não contam como estudo.</p>
-    <div class="tela"><img class="d" src="img/config-dia.webp?v=0db645e7" alt="Tela de Configurações do PFAR: exportar sessões para o calendário, mostrar contagem regressiva, o que aparece na tela sozinho, minutos de respiração e atividades-marcador." width="2000" height="1380" loading="lazy"><img class="n" src="img/config-noite.webp?v=4c47e8ac" alt="Tela de Configurações do PFAR: exportar sessões para o calendário, mostrar contagem regressiva, o que aparece na tela sozinho, minutos de respiração e atividades-marcador." width="2000" height="1380" loading="lazy"></div>
+    <p>É possível escolher o que aparece na tela automaticamente: a janela ao desbloquear o Mac, a cobrança de registro em tela cheia e o fechamento do dia. A contagem regressiva até a tela cheia pode ficar escondida, e a cobrança continua funcionando. Nas configurações também ficam os minutos da respiração e as atividades-marcador, que registram o uso do tempo mas não contam como estudo.</p>
+    <div class="tela"><img class="d" src="img/config-dia.webp?v=0db645e7" alt="Tela de Configurações do PFAR: exportar sessões para o calendário, mostrar contagem regressiva, o que aparece na tela automaticamente, minutos de respiração e atividades-marcador." width="2000" height="1380" loading="lazy"><img class="n" src="img/config-noite.webp?v=4c47e8ac" alt="Tela de Configurações do PFAR: exportar sessões para o calendário, mostrar contagem regressiva, o que aparece na tela automaticamente, minutos de respiração e atividades-marcador." width="2000" height="1380" loading="lazy"></div>
   </div>
 
   <h2 class="m-cat">Também tem</h2>
   <ul class="m-ul">
-    <li><b>Saúde</b>Sono, treinos e frequência cardíaca do Apple Health, que chegam pelo iCloud. Escolho o horário de dormir e quais atividades contam como estudo.</li>
-    <li><b>Things e Calendário</b>As tarefas do dia aparecem na hora de preparar a sessão.</li>
-    <li><b>Tempo livre</b>Uma lista minha do que fazer quando não estou estudando.</li>
+    <li><b>Saúde</b>O app recebe pelo iCloud os dados de sono, treinos, frequência cardíaca e HRV do Apple Health. É possível escolher o horário de dormir e quais atividades contam como estudo.</li>
+    <li><b>Things e Calendário</b>As tarefas do dia aparecem na preparação de cada sessão.</li>
+    <li><b>Tempo livre</b>Há uma lista personalizada do que fazer fora do tempo de estudo.</li>
   </ul>
 
   <footer class="rodape">
